@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestro Diario — Raúl & Fanny</title>
 
+    <!-- Configuración PWA para instalar como app en Android e iOS -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5E2530">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nuestro Diario">
+    <link rel="apple-touch-icon" href="https://placehold.co/180x180/5E2530/FBF7F0.png?text=R%26F">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -1108,6 +1116,12 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('No se pudo registrar el Service Worker:', err);
+                });
+            }
+
             updateLiveCounter();
             setInterval(updateLiveCounter, 1000);
 
