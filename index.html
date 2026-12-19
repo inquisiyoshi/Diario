@@ -771,6 +771,157 @@
             document.getElementById('auth-view').classList.add('hidden');
             const sessionBar = document.getElementById('user-session-bar');
             sessionBar.classList.remove('hidden');
+            sessionBar.classList.add('flex');
+
+            const displayName = user.displayName || user.email || 'Usuario';
+            const lower = (user.displayName || user.email || '').toLowerCase();
+            currentAuthor = lower.includes('fanny') ? 'Fanny' : lower.includes('raul') || lower.includes('raúl') ? 'Raúl' : displayName.split(' ')[0];
+            localStorage.setItem(AUTHOR_KEY, currentAuthor);
+
+            document.getElementById('user-display-name').textContent = displayName;
+            const avatar = document.getElementById('user-avatar');
+            const fallback = document.getElementById('user-avatar-fallback');
+            if (user.photoURL) {
+                avatar.src = user.photoURL;
+                avatar.classList.remove('hidden');
+                fallback.classList.add('hidden');
+            } else {
+                avatar.classList.add('hidden');
+                fallback.textContent = currentAuthor.charAt(0).toUpperCase();
+                fallback.classList.remove('hidden');
+            }
+
+            const sig = document.getElementById('author-signature');
+            if (sig) sig.textContent = `Escribiendo como ${currentAuthor}`;
+
+            document.getElementById('cover-view').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        window.signInWithGoogle = async function() {
+            const btn = document.getElementById('google-signin-btn');
+            const errEl = document.getElementById('auth-error-msg');
+            if (!auth || !googleProvider) {
+                if (errEl) {
+                    errEl.textContent = 'Firebase Auth no está inicializado.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+            if (btn) btn.disabled = true;
+            if (errEl) errEl.classList.add('hidden');
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                console.warn('Error al iniciar sesión con Google:', err);
+                if (errEl) {
+                    errEl.textContent = err.code === 'auth/unauthorized-domain'
+                        ? 'Agrega este dominio en Firebase → Authentication → Dominios autorizados.'
+                        : 'No se pudo iniciar sesión. Intenta de nuevo.';
+                    errEl.classList.remove('hidden');
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        };
+
+        window.signOutUser = async function() {
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            try {
+                if (auth) await signOut(auth);
+            } catch (err) {
+                console.warn('Error al cerrar sesión:', err);
+            }
+        };
+
+        function updateLastEditedBadge(page) {
+            const badge = document.getElementById('last-edited-badge');
+            if (!badge || !page) return;
+            if (page.updatedAt) {
+                const d = new Date(page.updatedAt);
+                const hora = d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+                badge.textContent = `Editado por ${page.updatedBy || 'Raúl & Fanny'} • ${hora}`;
+            } else {
+                badge.textContent = page.updatedBy ? `Por ${page.updatedBy}` : '';
+            }
+        }
+
+        function renderMoodButtons(selectedMood) {
+            const container = document.getElementById('mood-selector');
+            if (!container) return;
+            container.innerHTML = '';
+            MOODS.forEach((mood) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const active = mood === selectedMood;
+                btn.textContent = mood;
+                btn.className = active
+                    ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-burgundy text-paper transition'
+                    : 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-paper border border-goldMuted/35 text-inkSoft hover:border-burgundy/50 transition';
+                btn.onclick = async () => {
+                    const page = pages[currentIndex];
+                    if (!page) return;
+                    page.mood = mood;
+                    renderMoodButtons(mood);
+                    await persistPage(page);
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function startRealtimeSync() {
+            if (!recuerdosRef) return;
+            setSyncStatus('saving', 'Sincronizando...');
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+            unsubscribeSnapshot = onSnapshot(
+                recuerdosRef,
+                async (snapshot) => {
+                    if (snapshot.empty) {
+                        pages = JSON.parse(JSON.stringify(DEFAULT_PAGES));
+                        for (const p of pages) {
+                            try {
+                                await setDoc(doc(db, 'recuerdos', String(p.id)), p);
+                            } catch (e) {
+                                console.warn('No se pudo sembrar página inicial:', e);
+                            }
+                        }
+                    } else {
+                        const remote = [];
+                        snapshot.forEach((docSnap) => {
+                            remote.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        remote.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+                        pages = remote;
+                    }
+
+                    saveLocalFallback();
+                    if (currentIndex >= pages.length) currentIndex = Math.max(0, pages.length - 1);
+                    setSyncStatus('live', 'Sincronizado en vivo');
+
+                    if (!isEditingInput && !document.getElementById('book-view').classList.contains('hidden')) {
+                        renderCurrentPage();
+                    }
+                    renderIndexList();
+                },
+                (err) => {
+                    console.warn('Error de Firestore:', err);
+                    if (err.code === 'permission-denied') {
+                        showAuthScreen('denied', currentUser?.email || '');
+                        return;
+                    }
+                    pages = loadLocalFallback();
+                    setSyncStatus('offline', 'Modo sin conexión');
+                    if (!document.getElementById('book-view').classList.contains('hidden')) {
+                        renderCurrentPage();
+                    }
+                }
+            );
+        }
+
         function getPagePhotos(page) {
             if (!page) return [];
             if (Array.isArray(page.photos) && page.photos.length > 0) return page.photos.filter(Boolean);
@@ -1187,42 +1338,6 @@
             openBook();
             await persistPage(newPage);
             showToast(`Nuevo recuerdo (${category}) creado.`, 'success');
-        };
-
-        window.nextPage = function() {
-            if (currentIndex < pages.length - 1) {
-                currentIndex += 1;
-                renderCurrentPage();
-            }
-        };
-
-        window.addNewPage = async function() {
-            const nextNum = pages.length + 1;
-            const newPage = {
-                id: `recuerdo-${Date.now()}`,
-                order: pages.length > 0 ? Math.max(...pages.map(p => p.order ?? 0)) + 1 : 1,
-                label: 'Recuerdo especial',
-                title: 'Un nuevo momento juntos',
-                date: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }),
-                location: '',
-                mood: 'Enamorados',
-                caption: 'Un nuevo recuerdo juntos',
-                photo: '',
-                note: '',
-                updatedBy: currentAuthor || 'Raúl & Fanny',
-                updatedAt: new Date().toISOString()
-            };
-            pages.push(newPage);
-            currentIndex = pages.length - 1;
-            openBook();
-            await persistPage(newPage);
-            showToast('Nuevo recuerdo creado.', 'success');
-        };
-            pages.push(newPage);
-            currentIndex = pages.length - 1;
-            openBook();
-            await persistPage(newPage);
-            showToast('Nuevo capítulo creado.', 'success');
         };
 
         window.requestDeleteCurrentPage = function() {
