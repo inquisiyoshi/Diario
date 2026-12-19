@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestro Diario — Raúl & Fanny</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Tipografía Serif elegante, Manuscrita suave y Sans legible -->
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Kalam:wght@300;400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -17,23 +20,20 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        paper: '#FAF6F0',
-                        paperDark: '#F0E8DC',
-                        ink: '#3D312E',
-                        inkSoft: '#6E5D57',
-                        terracotta: '#C87D65',
-                        terracottaDark: '#A9614B',
-                        burgundy: '#6B363C',
-                        roseDust: '#D8A39D',
-                        goldMuted: '#C5A059',
-                        cover: '#6B4239',
-                        coverDark: '#52312A',
-                    },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        hand: ['"Kalam"', 'cursive'],
-                        sans: ['"Nunito"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#FBF7F0',
+                        paperWarm: '#F4EDE1',
+                        ink: '#2E2623',
+                        inkSoft: '#6E615B',
+                        burgundy: '#6B2D38',
+                        coverDark: '#471B23',
+                        goldMuted: '#C5A059',
+                        roseDust: '#E8C9C3',
                     }
                 }
             }
@@ -41,422 +41,383 @@
     </script>
 
     <style>
-        /* Fondo cálido tipo escritorio de madera/lino */
         body {
-            background-color: #E7DDD1;
-            background-image: 
-                radial-gradient(rgba(107, 66, 57, 0.06) 1px, transparent 0),
-                radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
-            color: #3D312E;
-            font-family: 'Nunito', sans-serif;
-            overflow-x: hidden;
+            background: radial-gradient(circle at top left, #F6EFE6 0%, #E9DFD3 55%, #DDD1C2 100%);
+            min-height: 100vh;
+            color: #2E2623;
+            font-family: 'Inter', sans-serif;
         }
 
-        /* Textura sutil de papel crema */
-        .paper-texture {
-            background-color: #FAF6F0;
-            background-image: linear-gradient(to right, rgba(61, 49, 46, 0.02) 0%, transparent 10%, transparent 90%, rgba(61, 49, 46, 0.04) 100%);
+        .cover-texture {
+            background-color: #5E2530;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.25) 100%);
+            background-size: 18px 18px, 100% 100%;
         }
 
-        /* Sombra realista del libro abierto */
         .book-shadow {
-            box-shadow: 
-                0 25px 50px -12px rgba(61, 49, 46, 0.35),
-                0 0 0 1px rgba(107, 66, 57, 0.12),
-                inset 0 0 60px rgba(197, 160, 89, 0.06);
+            box-shadow:
+                0 25px 50px -12px rgba(46, 38, 35, 0.35),
+                0 0 0 1px rgba(197, 160, 89, 0.18);
         }
 
-        /* Pliegue central del libro en escritorio */
-        @media (min-width: 768px) {
-            .book-spine-left {
-                background: linear-gradient(to left, rgba(61, 49, 46, 0.13) 0%, rgba(61, 49, 46, 0.04) 4%, transparent 15%), #FAF6F0;
-                border-right: 1px solid rgba(107, 66, 57, 0.16);
-            }
-            .book-spine-right {
-                background: linear-gradient(to right, rgba(61, 49, 46, 0.11) 0%, rgba(61, 49, 46, 0.03) 4%, transparent 15%), #FAF6F0;
-            }
+        .page-shadow {
+            box-shadow:
+                0 20px 40px -15px rgba(46, 38, 35, 0.22),
+                0 4px 12px rgba(46, 38, 35, 0.08);
         }
 
-        /* Cinta adhesiva decorativa (washi tape) */
-        .washi-tape {
-            background: rgba(216, 163, 157, 0.62);
-            backdrop-filter: blur(2px);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-            border-left: 2px dashed rgba(255,255,255,0.5);
-            border-right: 2px dashed rgba(255,255,255,0.5);
+        .polaroid-shadow {
+            box-shadow: 0 10px 24px -6px rgba(46, 38, 35, 0.25);
         }
 
-        /* Líneas suaves de cuaderno para el área de notas */
+        .spine-gradient {
+            background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(46,38,35,0.09) 48%, rgba(46,38,35,0.16) 50%, rgba(46,38,35,0.07) 52%, rgba(0,0,0,0) 100%);
+        }
+
         .lined-paper {
             background-image: repeating-linear-gradient(
                 transparent,
                 transparent 31px,
-                rgba(197, 160, 89, 0.24) 32px
+                rgba(197, 160, 89, 0.22) 32px
             );
             line-height: 32px;
         }
 
-        /* Animación de cambio de página */
-        @keyframes pageFadeIn {
-            0% { opacity: 0; transform: translateY(8px) scale(0.992); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes fadePage {
+            from { opacity: 0; transform: translateY(8px) scale(0.992); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
+
         .animate-page {
-            animation: pageFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: fadePage 0.35s ease-out;
         }
 
-        /* Portada con textura tipo tela/cuero */
-        .cover-texture {
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 50%),
-                linear-gradient(135deg, #74483E 0%, #562E32 100%);
-        }
-
-        /* Marco Polaroid */
-        .polaroid-frame {
-            background: #FFFFFF;
-            box-shadow: 0 12px 24px -6px rgba(61, 49, 46, 0.22), 0 2px 6px rgba(61, 49, 46, 0.08);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* Estilos de impresión limpios para guardar en PDF */
         @media print {
             body {
-                background: #FFFFFF !important;
+                background: #ffffff !important;
                 padding: 0 !important;
             }
             .no-print {
                 display: none !important;
             }
-            .print-only {
-                display: block !important;
-            }
-            .book-shadow {
+            .print-book {
                 box-shadow: none !important;
-                border: none !important;
+                border: 1px solid #ddd !important;
+                max-width: 100% !important;
             }
-            .page-break {
-                page-break-after: always;
-                break-after: page;
+            textarea, input {
+                border: none !important;
+                background: transparent !important;
+                resize: none !important;
             }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 md:p-8 selection:bg-roseDust/40 selection:text-ink">
+<body class="flex flex-col items-center justify-center p-3 sm:p-6">
 
     <!-- Contenedor de notificaciones toast -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 no-print pointer-events-none"></div>
 
-    <!-- Modal de selector de identidad ("¿Quién está escribiendo hoy?") -->
-    <div id="author-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-sm p-4 no-print">
-        <div class="bg-paper border border-goldMuted/45 rounded-3xl max-w-sm w-full p-7 shadow-2xl text-center">
-            <div class="w-14 h-14 mx-auto rounded-full bg-roseDust/25 border border-goldMuted/40 flex items-center justify-center mb-4">
-                <i data-lucide="feather" class="w-7 h-7 text-burgundy"></i>
-            </div>
-            <h2 class="font-serif text-3xl font-bold text-ink mb-1">¿Quién está escribiendo hoy?</h2>
-            <p class="text-xs sm:text-sm text-inkSoft mb-6">
-                Así cada nota y recuerdo quedará firmado automáticamente con tu nombre y la hora en que lo editaste.
-            </p>
-            <div class="grid grid-cols-2 gap-3 mb-4">
-                <button onclick="selectAuthor('Raúl')" class="group p-4 rounded-2xl bg-white border-2 border-goldMuted/30 hover:border-burgundy hover:bg-paperDark/60 transition flex flex-col items-center gap-1.5 shadow-sm">
-                    <span class="w-11 h-11 rounded-full bg-burgundy/10 text-burgundy font-serif text-2xl font-bold flex items-center justify-center group-hover:scale-105 transition">R</span>
-                    <span class="font-serif text-xl font-bold text-ink">Raúl</span>
-                </button>
-                <button onclick="selectAuthor('Fanny')" class="group p-4 rounded-2xl bg-white border-2 border-goldMuted/30 hover:border-terracotta hover:bg-paperDark/60 transition flex flex-col items-center gap-1.5 shadow-sm">
-                    <span class="w-11 h-11 rounded-full bg-terracotta/15 text-terracotta font-serif text-2xl font-bold flex items-center justify-center group-hover:scale-105 transition">F</span>
-                    <span class="font-serif text-xl font-bold text-ink">Fanny</span>
-                </button>
-            </div>
-            <button id="author-modal-close" onclick="closeAuthorModal()" class="text-xs text-inkSoft hover:text-ink underline hidden">
-                Cancelar
-            </button>
-        </div>
-    </div>
-
-    <!-- Modal de confirmación personalizado -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-sm p-4 no-print">
-        <div class="bg-paper border border-goldMuted/40 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
-            <h3 id="confirm-title" class="font-serif text-2xl font-bold text-ink mb-2">¿Eliminar recuerdo?</h3>
-            <p id="confirm-message" class="text-sm text-inkSoft mb-6">Esta página se borrará para ambos en el diario en línea.</p>
-            <div class="flex justify-end gap-3">
-                <button id="confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-inkSoft hover:bg-paperDark transition">Cancelar</button>
-                <button id="confirm-accept" class="px-4 py-2 rounded-xl text-sm font-semibold bg-burgundy text-white hover:bg-coverDark transition shadow-sm">Sí, eliminar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Índice lateral desplegable de capítulos -->
-    <div id="index-drawer-backdrop" class="fixed inset-0 bg-ink/40 backdrop-blur-xs z-40 hidden transition-opacity no-print" onclick="toggleIndexDrawer(false)"></div>
-    <aside id="index-drawer" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-paper border-r border-goldMuted/30 shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 flex flex-col no-print">
-        <div class="p-5 border-b border-goldMuted/25 flex items-center justify-between bg-paperDark/50">
-            <div>
-                <h2 class="font-serif text-2xl font-bold text-ink leading-none">Índice de Capítulos</h2>
-                <p class="text-xs text-inkSoft mt-1">Raúl & Fanny • Desde el 19 May 2026</p>
-            </div>
-            <button onclick="toggleIndexDrawer(false)" class="p-2 rounded-xl hover:bg-paperDark text-inkSoft hover:text-ink transition" aria-label="Cerrar índice">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-        </div>
-        <div class="flex-1 overflow-y-auto p-3 space-y-1.5" id="index-list">
-            <!-- Se llena dinámicamente con JS -->
-        </div>
-        <div class="p-4 border-t border-goldMuted/25 space-y-2 bg-paperDark/40">
-            <button onclick="addNewPage(); toggleIndexDrawer(false);" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold shadow-sm transition">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                Agregar nuevo recuerdo
-            </button>
-            <div class="grid grid-cols-2 gap-2">
-                <button onclick="exportJournalJSON()" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white border border-goldMuted/35 text-ink text-xs font-semibold hover:bg-paperDark transition">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                    Respaldo JSON
-                </button>
-                <button onclick="triggerImportJSON()" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white border border-goldMuted/35 text-ink text-xs font-semibold hover:bg-paperDark transition">
-                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    Restaurar
-                </button>
-            </div>
-            <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJournalJSON(event)">
-        </div>
-    </aside>
-
-    <!-- Barra superior de herramientas (solo visible cuando el libro está abierto) -->
-    <header id="top-toolbar" class="w-full max-w-5xl mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 hidden no-print">
-        <div class="flex items-center gap-2">
-            <button onclick="showCover()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper/95 border border-goldMuted/30 text-ink hover:bg-white shadow-sm text-xs sm:text-sm font-semibold transition" title="Volver a la portada">
-                <i data-lucide="book-heart" class="w-4 h-4 text-burgundy"></i>
-                <span class="hidden sm:inline">Portada</span>
-            </button>
-            <button onclick="toggleIndexDrawer(true)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper/95 border border-goldMuted/30 text-ink hover:bg-white shadow-sm text-xs sm:text-sm font-semibold transition">
-                <i data-lucide="list" class="w-4 h-4 text-goldMuted"></i>
-                <span>Índice</span>
-            </button>
-            <!-- Toggle de quién escribe -->
-            <button onclick="openAuthorModal(true)" id="author-chip" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/90 border border-goldMuted/35 text-ink hover:bg-white shadow-sm text-xs sm:text-sm font-semibold transition" title="Cambiar quién está escribiendo">
-                <i data-lucide="feather" class="w-3.5 h-3.5 text-terracotta"></i>
-                <span id="author-chip-name">Elegir</span>
-            </button>
-        </div>
-
-        <!-- Indicador de estado de sincronización en vivo con Firestore -->
-        <div id="sync-status" class="flex items-center gap-1.5 text-xs font-semibold text-inkSoft bg-paper/85 px-3 py-1.5 rounded-full border border-goldMuted/25 shadow-xs">
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-            <span id="sync-text">Conectando...</span>
-        </div>
-
-        <div class="flex items-center gap-1.5 sm:gap-2">
-            <button onclick="addNewPage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white shadow-sm text-xs sm:text-sm font-semibold transition" title="Agregar nueva página">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span class="hidden sm:inline">Recuerdo</span>
-            </button>
-            <button onclick="exportJournalJSON()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-paper/95 border border-goldMuted/30 text-ink hover:bg-white shadow-sm text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Descargar respaldo JSON">
-                <i data-lucide="download" class="w-4 h-4 text-inkSoft"></i>
-                <span class="hidden lg:inline">Exportar</span>
-            </button>
-            <button onclick="window.print()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-paper/95 border border-goldMuted/30 text-ink hover:bg-white shadow-sm text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Imprimir o guardar como PDF">
-                <i data-lucide="printer" class="w-4 h-4 text-inkSoft"></i>
-                <span class="hidden lg:inline">PDF</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- VISTA 1: PORTADA INTERACTIVA -->
-    <main id="cover-view" class="w-full max-w-md sm:max-w-lg animate-page no-print">
-        <div class="cover-texture book-shadow rounded-r-3xl rounded-l-lg p-7 sm:p-10 text-center relative border-l-[14px] border-coverDark overflow-hidden">
-            <!-- Detalle de borde dorado interno -->
+    <!-- VISTA 0: PANTALLA DE ACCESO PRIVADA (GOOGLE AUTH) -->
+    <section id="auth-view" class="w-full max-w-md animate-page no-print">
+        <div class="cover-texture book-shadow rounded-3xl p-7 sm:p-10 text-center relative border-l-[12px] border-coverDark overflow-hidden">
             <div class="border border-goldMuted/55 rounded-2xl p-6 sm:p-8 flex flex-col items-center relative">
-                <!-- Esquinas decorativas -->
                 <div class="w-3 h-3 border-t-2 border-l-2 border-goldMuted/70 absolute top-2.5 left-2.5"></div>
                 <div class="w-3 h-3 border-t-2 border-r-2 border-goldMuted/70 absolute top-2.5 right-2.5"></div>
                 <div class="w-3 h-3 border-b-2 border-l-2 border-goldMuted/70 absolute bottom-2.5 left-2.5"></div>
                 <div class="w-3 h-3 border-b-2 border-r-2 border-goldMuted/70 absolute bottom-2.5 right-2.5"></div>
 
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldMuted/20 border border-goldMuted/40 text-paper text-xs tracking-widest uppercase mb-5">
-                    <i data-lucide="sparkles" class="w-3 h-3 text-goldMuted"></i>
-                    7 Meses Juntos
-                </span>
-
-                <h1 class="font-serif text-5xl sm:text-6xl font-bold text-paper tracking-tight leading-none mb-2">
-                    Raúl <span class="text-goldMuted italic font-normal">&</span> Fanny
-                </h1>
-                <p class="font-hand text-xl sm:text-2xl text-roseDust mb-5">
-                    Nuestro Diario de Mesaversarios
-                </p>
-
-                <div class="w-24 h-px bg-gradient-to-r from-transparent via-goldMuted to-transparent mb-5"></div>
-
-                <p class="text-[11px] uppercase tracking-[0.2em] text-paper/80 mb-3">
-                    Juntos desde el 19 de mayo de 2026
-                </p>
-
-                <!-- Contador en vivo completo (años, meses, días, horas, minutos, segundos) -->
-                <div id="live-counter" class="grid grid-cols-3 sm:grid-cols-6 gap-2 w-full mb-7">
-                    <div class="bg-coverDark/65 border border-goldMuted/30 rounded-xl py-2 px-1">
-                        <div id="cnt-years" class="font-serif text-xl sm:text-2xl font-bold text-paper leading-none">0</div>
-                        <div class="text-[9px] uppercase tracking-wider text-roseDust mt-1">Años</div>
-                    </div>
-                    <div class="bg-coverDark/65 border border-goldMuted/30 rounded-xl py-2 px-1">
-                        <div id="cnt-months" class="font-serif text-xl sm:text-2xl font-bold text-paper leading-none">7</div>
-                        <div class="text-[9px] uppercase tracking-wider text-roseDust mt-1">Meses</div>
-                    </div>
-                    <div class="bg-coverDark/65 border border-goldMuted/30 rounded-xl py-2 px-1">
-                        <div id="cnt-days" class="font-serif text-xl sm:text-2xl font-bold text-paper leading-none">0</div>
-                        <div class="text-[9px] uppercase tracking-wider text-roseDust mt-1">Días</div>
-                    </div>
-                    <div class="bg-coverDark/65 border border-goldMuted/30 rounded-xl py-2 px-1">
-                        <div id="cnt-hours" class="font-serif text-xl sm:text-2xl font-bold text-paper leading-none">00</div>
-                        <div class="text-[9px] uppercase tracking-wider text-roseDust mt-1">Hrs</div>
-                    </div>
-                    <div class="bg-coverDark/65 border border-goldMuted/30 rounded-xl py-2 px-1">
-                        <div id="cnt-minutes" class="font-serif text-xl sm:text-2xl font-bold text-paper leading-none">00</div>
-                        <div class="text-[9px] uppercase tracking-wider text-roseDust mt-1">Min</div>
-                    </div>
-                    <div class="bg-coverDark/65 border border-goldMuted/30 rounded-xl py-2 px-1">
-                        <div id="cnt-seconds" class="font-serif text-xl sm:text-2xl font-bold text-paper leading-none">00</div>
-                        <div class="text-[9px] uppercase tracking-wider text-roseDust mt-1">Seg</div>
-                    </div>
+                <div class="w-14 h-14 rounded-full bg-goldMuted/20 border border-goldMuted/45 flex items-center justify-center mb-4">
+                    <i data-lucide="lock" class="w-6 h-6 text-goldMuted"></i>
                 </div>
 
-                <button onclick="openBook()" class="group inline-flex items-center gap-2.5 bg-paper hover:bg-white text-coverDark font-semibold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition duration-200">
-                    <span>Abrir nuestro diario</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-terracotta group-hover:translate-x-1 transition-transform"></i>
-                </button>
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold text-paper tracking-tight leading-tight mb-2">
+                    Nuestro Diario <span class="text-goldMuted italic font-normal block text-3xl sm:text-4xl">Raúl &amp; Fanny</span>
+                </h1>
+                <p class="font-hand text-lg text-roseDust mb-6">
+                    Espacio privado solo para nosotros dos
+                </p>
+
+                <div id="auth-login-box" class="w-full flex flex-col items-center gap-3">
+                    <button id="google-signin-btn" onclick="signInWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-paper text-ink font-semibold px-6 py-3.5 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition duration-200 disabled:opacity-60">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        <span>Entrar con Google</span>
+                    </button>
+                    <p id="auth-error-msg" class="text-xs text-rose-200 hidden mt-1"></p>
+                </div>
+
+                <div id="auth-denied-box" class="w-full hidden flex-col items-center gap-3 bg-coverDark/60 border border-roseDust/40 rounded-2xl p-4 mt-2">
+                    <i data-lucide="shield-alert" class="w-8 h-8 text-roseDust"></i>
+                    <p class="text-sm font-semibold text-paper">Esta cuenta no tiene permiso para ver este diario</p>
+                    <p id="auth-denied-email" class="text-xs text-roseDust/90 break-all"></p>
+                    <button onclick="signOutUser()" class="mt-1 inline-flex items-center gap-2 bg-paper hover:bg-white text-coverDark text-xs font-bold px-5 py-2.5 rounded-full shadow transition">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        Cerrar sesión
+                    </button>
+                </div>
             </div>
         </div>
         <p class="text-center text-xs text-inkSoft mt-4">
-            19 de mayo de 2026 — 19 de diciembre de 2026 • Sincronizado en vivo para Raúl & Fanny
+            19 de mayo de 2026 — 19 de diciembre de 2026 • Protegido con Google
         </p>
+    </section>
+
+    <!-- Barrita superior de usuario autenticado -->
+    <div id="user-session-bar" class="w-full max-w-5xl mb-2.5 hidden items-center justify-between gap-2 no-print">
+        <div id="sync-status-chip" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-paper/90 border border-goldMuted/30 text-inkSoft shadow-sm">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="sync-text">Conectando...</span>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 bg-paper/95 border border-goldMuted/35 rounded-full pl-2 pr-3 py-1 shadow-sm">
+            <img id="user-avatar" src="" alt="Foto de perfil" class="w-7 h-7 rounded-full object-cover border border-goldMuted/40 hidden" onerror="this.classList.add('hidden')">
+            <span id="user-avatar-fallback" class="w-7 h-7 rounded-full bg-burgundy/15 text-burgundy font-serif font-bold text-sm flex items-center justify-center">R</span>
+            <span id="user-display-name" class="text-xs font-bold text-ink max-w-[140px] truncate">Usuario</span>
+            <span class="h-3.5 w-px bg-goldMuted/35"></span>
+            <button onclick="signOutUser()" class="inline-flex items-center gap-1 text-[11px] font-semibold text-burgundy hover:text-coverDark transition" title="Cerrar sesión">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Cerrar sesión</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación para eliminar página -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-sm p-4 no-print">
+        <div class="bg-paper rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-goldMuted/40 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-burgundy flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-1">¿Eliminar esta página?</h3>
+            <p class="text-sm text-inkSoft mb-5">Este recuerdo se borrará tanto para ti como para tu pareja.</p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeConfirmModal()" class="px-5 py-2 rounded-full text-sm font-semibold bg-paperWarm hover:bg-roseDust/40 text-ink transition">Cancelar</button>
+                <button id="confirm-delete-btn" class="px-5 py-2 rounded-full text-sm font-semibold bg-burgundy hover:bg-coverDark text-paper transition">Sí, eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de herramientas superior del libro -->
+    <header id="top-toolbar" class="w-full max-w-5xl mb-3 hidden flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-2">
+            <button onclick="closeBook()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-paper/95 hover:bg-white border border-goldMuted/35 text-xs font-semibold text-ink shadow-sm transition">
+                <i data-lucide="book-marked" class="w-4 h-4 text-burgundy"></i>
+                <span>Portada</span>
+            </button>
+            <button onclick="toggleIndex()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-paper/95 hover:bg-white border border-goldMuted/35 text-xs font-semibold text-ink shadow-sm transition">
+                <i data-lucide="list" class="w-4 h-4 text-burgundy"></i>
+                <span>Índice</span>
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="addNewPage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-coverDark text-xs font-semibold text-paper shadow-sm transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Nuevo mes</span>
+            </button>
+            <button onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-paper/95 hover:bg-white border border-goldMuted/35 text-xs font-semibold text-ink shadow-sm transition" title="Descargar respaldo JSON">
+                <i data-lucide="download" class="w-4 h-4 text-burgundy"></i>
+            </button>
+            <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-paper/95 hover:bg-white border border-goldMuted/35 text-xs font-semibold text-ink shadow-sm transition" title="Imprimir / Guardar PDF">
+                <i data-lucide="printer" class="w-4 h-4 text-burgundy"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Panel desplegable del índice -->
+    <aside id="index-drawer" class="fixed inset-y-0 left-0 z-40 w-80 max-w-[90vw] bg-paper shadow-2xl border-r border-goldMuted/35 transform -translate-x-full transition-transform duration-300 flex flex-col no-print">
+        <div class="p-5 border-b border-goldMuted/30 flex items-center justify-between bg-paperWarm">
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-burgundy">Índice de Recuerdos</h2>
+                <p id="index-count" class="text-xs text-inkSoft">0 capítulos</p>
+            </div>
+            <button onclick="toggleIndex(false)" class="p-2 rounded-full hover:bg-roseDust/40 text-ink transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="index-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+        <div class="p-4 border-t border-goldMuted/30 bg-paperWarm">
+            <button onclick="addNewPage(); toggleIndex(false);" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-burgundy hover:bg-coverDark text-paper text-sm font-semibold shadow transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Agregar nuevo recuerdo
+            </button>
+        </div>
+    </aside>
+    <div id="index-backdrop" onclick="toggleIndex(false)" class="fixed inset-0 z-30 bg-ink/40 backdrop-blur-[1px] hidden no-print"></div>
+
+    <!-- VISTA 1: PORTADA INTERACTIVA -->
+    <main id="cover-view" class="w-full max-w-md sm:max-w-lg animate-page hidden no-print">
+        <div class="cover-texture book-shadow rounded-r-3xl rounded-l-lg p-7 sm:p-10 text-center relative border-l-[14px] border-coverDark overflow-hidden">
+            <div class="border border-goldMuted/55 rounded-2xl p-6 sm:p-8 flex flex-col items-center relative">
+                <div class="w-3 h-3 border-t-2 border-l-2 border-goldMuted/70 absolute top-2.5 left-2.5"></div>
+                <div class="w-3 h-3 border-t-2 border-r-2 border-goldMuted/70 absolute top-2.5 right-2.5"></div>
+                <div class="w-3 h-3 border-b-2 border-l-2 border-goldMuted/70 absolute bottom-2.5 left-2.5"></div>
+                <div class="w-3 h-3 border-b-2 border-r-2 border-goldMuted/70 absolute bottom-2.5 right-2.5"></div>
+
+                <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-goldMuted font-semibold mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Álbum &amp; Diario Compartido
+                </span>
+
+                <h1 class="font-serif text-5xl sm:text-6xl font-bold text-paper tracking-tight leading-none mb-2">
+                    Raúl <span class="text-goldMuted italic font-normal">&amp;</span> Fanny
+                </h1>
+                <p class="font-hand text-2xl text-roseDust mb-6">
+                    Cada mes contigo es mi página favorita
+                </p>
+
+                <!-- Contador en vivo desde el 19 de mayo de 2026 -->
+                <div class="w-full bg-coverDark/55 border border-goldMuted/35 rounded-2xl p-4 mb-6">
+                    <p class="text-[11px] uppercase tracking-widest text-goldMuted/90 mb-2">Juntos desde el 19 de mayo de 2026</p>
+                    <div class="grid grid-cols-4 gap-2 text-paper">
+                        <div class="bg-paper/10 rounded-xl py-2 px-1">
+                            <div id="cnt-months" class="font-serif text-2xl sm:text-3xl font-bold">7</div>
+                            <div class="text-[10px] uppercase tracking-wider text-roseDust">Meses</div>
+                        </div>
+                        <div class="bg-paper/10 rounded-xl py-2 px-1">
+                            <div id="cnt-days" class="font-serif text-2xl sm:text-3xl font-bold">0</div>
+                            <div class="text-[10px] uppercase tracking-wider text-roseDust">Días</div>
+                        </div>
+                        <div class="bg-paper/10 rounded-xl py-2 px-1">
+                            <div id="cnt-hours" class="font-serif text-2xl sm:text-3xl font-bold">0</div>
+                            <div class="text-[10px] uppercase tracking-wider text-roseDust">Hrs</div>
+                        </div>
+                        <div class="bg-paper/10 rounded-xl py-2 px-1">
+                            <div id="cnt-mins" class="font-serif text-2xl sm:text-3xl font-bold">0</div>
+                            <div class="text-[10px] uppercase tracking-wider text-roseDust">Min</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="openBook()" class="inline-flex items-center gap-2.5 bg-goldMuted hover:bg-amber-400 text-coverDark font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition duration-200">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span>Abrir nuestro diario</span>
+                </button>
+            </div>
+        </div>
     </main>
 
     <!-- VISTA 2: LIBRO ABIERTO -->
-    <section id="book-view" class="w-full max-w-5xl hidden no-print">
-        <div id="book-spread" class="book-shadow rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[590px] md:min-h-[640px] paper-texture animate-page">
-            
-            <!-- PÁGINA IZQUIERDA: FOTO POLAROID, FECHA, LUGAR, MOOD -->
-            <div class="book-spine-left p-6 sm:p-8 md:p-10 flex flex-col justify-between relative border-b md:border-b-0 border-goldMuted/25">
-                <!-- Etiqueta superior de mes y controles de rotación -->
-                <div class="flex items-center justify-between mb-3">
-                    <span id="page-chapter-badge" class="text-xs uppercase tracking-[0.2em] font-bold text-burgundy">
-                        Mes 1
-                    </span>
-                    <div class="flex items-center gap-1">
-                        <button onclick="rotatePolaroid(-2)" class="p-1.5 rounded-lg hover:bg-paperDark text-inkSoft hover:text-ink transition" title="Inclinar a la izquierda">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <button onclick="rotatePolaroid(2)" class="p-1.5 rounded-lg hover:bg-paperDark text-inkSoft hover:text-ink transition" title="Inclinar a la derecha">
-                            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </div>
+    <main id="book-view" class="w-full max-w-5xl hidden animate-page">
+        <div class="print-book bg-paper page-shadow rounded-3xl overflow-hidden border border-goldMuted/35 relative">
+            <!-- Lomo central en pantallas grandes -->
+            <div class="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 spine-gradient pointer-events-none z-10 no-print"></div>
 
-                <!-- Marco Polaroid con cinta adhesiva -->
-                <div class="flex-1 flex items-center justify-center py-3">
-                    <div id="polaroid-container" class="polaroid-frame relative w-full max-w-[310px] p-3.5 pb-5 rounded-sm">
-                        <div class="washi-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2 -rotate-2 z-10 rounded-xs"></div>
-
-                        <!-- Área de imagen -->
-                        <div class="relative aspect-[4/4.2] w-full bg-paperDark/70 overflow-hidden rounded-xs group cursor-pointer" onclick="document.getElementById('photo-upload').click()">
-                            <img id="page-photo" src="" alt="Recuerdo" class="w-full h-full object-cover hidden">
-                            
-                            <!-- Estado vacío cuando aún no suben foto -->
-                            <div id="photo-placeholder" class="w-full h-full flex flex-col items-center justify-center text-center p-5 border-2 border-dashed border-goldMuted/40">
-                                <div class="w-12 h-12 rounded-full bg-roseDust/25 flex items-center justify-center mb-3">
-                                    <i data-lucide="image-plus" class="w-6 h-6 text-terracotta"></i>
-                                </div>
-                                <p class="font-serif text-lg font-semibold text-ink">Agregar foto</p>
-                                <p class="text-xs text-inkSoft mt-1">Se comprime automáticamente para sincronizarse al instante</p>
-                            </div>
-
-                            <!-- Overlay al pasar el mouse si ya hay foto -->
-                            <div id="photo-overlay" class="absolute inset-0 bg-ink/45 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white hidden">
-                                <i data-lucide="camera" class="w-6 h-6 mb-1"></i>
-                                <span class="text-xs font-semibold">Cambiar foto</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 min-h-[560px]">
+                <!-- Página Izquierda: Polaroid + Metadatos -->
+                <div class="p-6 sm:p-8 flex flex-col justify-between bg-paperWarm/55 border-b md:border-b-0 md:border-r border-goldMuted/25">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="page-chapter-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-burgundy bg-roseDust/40 px-3 py-1 rounded-full">
+                                Mes 1
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span id="last-edited-badge" class="text-[11px] text-inkSoft italic"></span>
+                                <button onclick="requestDeleteCurrentPage()" class="p-1.5 rounded-full text-inkSoft hover:text-burgundy hover:bg-roseDust/40 transition no-print" title="Eliminar este mes">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
                             </div>
                         </div>
 
-                        <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                        <!-- Marco Polaroid -->
+                        <div class="bg-white p-3 pb-5 rounded-xl polaroid-shadow transform -rotate-1 hover:rotate-0 transition duration-300 mb-5">
+                            <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-paperWarm flex items-center justify-center group">
+                                <img id="page-photo" src="" alt="Foto del mes" class="w-full h-full object-cover hidden">
+                                <div id="photo-placeholder" class="flex flex-col items-center justify-center text-inkSoft/70 p-4 text-center">
+                                    <i data-lucide="image-plus" class="w-10 h-10 mb-2 text-goldMuted"></i>
+                                    <p class="font-hand text-xl">Sube nuestra foto favorita</p>
+                                    <p class="text-[11px]">Se comprime automáticamente para guardarla en la nube</p>
+                                </div>
 
-                        <!-- Pie de foto editable -->
-                        <input type="text" id="page-caption" oninput="handleFieldInput('caption', this.value)" placeholder="Escribe un pie de foto..." class="w-full mt-3 text-center font-hand text-lg text-ink bg-transparent border-b border-transparent focus:border-goldMuted/50 focus:outline-none px-1">
+                                <label for="photo-input" class="no-print cursor-pointer absolute inset-0 bg-ink/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2 text-white text-sm font-semibold">
+                                    <i data-lucide="camera" class="w-5 h-5"></i>
+                                    <span>Cambiar foto</span>
+                                </label>
+                                <input id="photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                            </div>
+
+                            <input id="page-caption" type="text" placeholder="Escribe un pie de foto bonito..." class="w-full text-center font-hand text-2xl text-ink bg-transparent mt-3 focus:outline-none focus:bg-paperWarm/70 rounded px-2 py-0.5" oninput="scheduleSave()">
+                        </div>
+
+                        <!-- Fecha y Lugar -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                            <label class="block">
+                                <span class="text-[11px] uppercase tracking-wider font-semibold text-inkSoft flex items-center gap-1 mb-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-burgundy"></i> Fecha
+                                </span>
+                                <input id="page-date" type="text" placeholder="19 de junio de 2026" class="w-full bg-paper border border-goldMuted/35 rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldMuted/40" oninput="scheduleSave()">
+                            </label>
+                            <label class="block">
+                                <span class="text-[11px] uppercase tracking-wider font-semibold text-inkSoft flex items-center gap-1 mb-1">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-burgundy"></i> Lugar
+                                </span>
+                                <input id="page-location" type="text" placeholder="¿Dónde estuvimos?" class="w-full bg-paper border border-goldMuted/35 rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-goldMuted/40" oninput="scheduleSave()">
+                            </label>
+                        </div>
+
+                        <!-- Estado de ánimo -->
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider font-semibold text-inkSoft flex items-center gap-1 mb-1.5">
+                                <i data-lucide="heart" class="w-3.5 h-3.5 text-burgundy"></i> Estado de ánimo
+                            </span>
+                            <div id="mood-selector" class="flex flex-wrap gap-1.5"></div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Metadatos en página izquierda: Fecha, Lugar y Mood -->
-                <div class="space-y-2.5 pt-3 border-t border-goldMuted/20">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <label class="flex items-center gap-2 bg-paperDark/55 rounded-xl px-3 py-1.5 border border-goldMuted/20 focus-within:border-terracotta/60 transition">
-                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-terracotta shrink-0"></i>
-                            <input type="text" id="page-date" oninput="handleFieldInput('date', this.value)" placeholder="Fecha o mes" class="w-full bg-transparent text-xs text-ink focus:outline-none">
+                <!-- Página Derecha: Título y Nota tipo diario -->
+                <div class="p-6 sm:p-8 flex flex-col justify-between bg-paper">
+                    <div class="flex flex-col flex-1">
+                        <div class="flex items-center justify-between border-b border-goldMuted/30 pb-2 mb-3">
+                            <input id="page-title" type="text" placeholder="Título de este mes..." class="w-full font-serif text-3xl sm:text-4xl font-bold text-burgundy bg-transparent focus:outline-none" oninput="scheduleSave()">
+                        </div>
+
+                        <label class="flex flex-col flex-1">
+                            <span class="sr-only">Nota del mes</span>
+                            <textarea id="page-note" rows="11" placeholder="Escribe aquí lo que más amaste de este mes juntos..." class="lined-paper w-full flex-1 bg-transparent font-hand text-2xl text-ink focus:outline-none resize-none p-1"></textarea>
                         </label>
-                        <label class="flex items-center gap-2 bg-paperDark/55 rounded-xl px-3 py-1.5 border border-goldMuted/20 focus-within:border-terracotta/60 transition">
-                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-goldMuted shrink-0"></i>
-                            <input type="text" id="page-location" oninput="handleFieldInput('location', this.value)" placeholder="Lugar especial..." class="w-full bg-transparent text-xs text-ink focus:outline-none">
-                        </label>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-1" id="mood-selector"></div>
-                        <button id="remove-photo-btn" onclick="removeCurrentPhoto()" class="hidden text-[11px] text-burgundy hover:underline font-semibold flex items-center gap-1">
-                            <i data-lucide="trash-2" class="w-3 h-3"></i>
-                            Quitar foto
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PÁGINA DERECHA: TÍTULO, NOTA Y FIRMA DE ÚLTIMA EDICIÓN -->
-            <div class="book-spine-right p-6 sm:p-8 md:p-10 flex flex-col justify-between relative">
-                <div class="flex-1 flex flex-col">
-                    <!-- Encabezado con número de página y eliminar -->
-                    <div class="flex items-center justify-between mb-3">
-                        <span id="left-page-number" class="font-serif italic text-sm text-inkSoft">Página 1</span>
-                        <button onclick="requestDeleteCurrentPage()" class="p-1.5 rounded-lg text-inkSoft hover:text-red-600 hover:bg-red-50 transition" title="Eliminar esta página">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
                     </div>
 
-                    <!-- Título del capítulo editable -->
-                    <input type="text" id="page-title" oninput="handleFieldInput('title', this.value)" placeholder="Título del capítulo..." class="w-full font-serif text-3xl sm:text-4xl font-bold text-ink bg-transparent border-b border-dashed border-goldMuted/45 focus:border-terracotta focus:outline-none pb-1.5 mb-4">
-
-                    <!-- Área de texto del diario con renglones suaves -->
-                    <textarea id="page-note" oninput="handleFieldInput('note', this.value)" rows="11" placeholder="Escribe aquí sus recuerdos, anécdotas, cómo se sintieron ese mes o una carta para tu persona favorita..." class="w-full flex-1 lined-paper font-hand text-lg text-ink bg-transparent focus:outline-none resize-none pr-1"></textarea>
-                </div>
-
-                <!-- Pie de página derecha: Firma de última edición -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 mt-4 border-t border-goldMuted/20 text-xs text-inkSoft">
-                    <div id="last-edited-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-paperDark/70 border border-goldMuted/25 text-[11px] text-inkSoft">
-                        <i data-lucide="pen-line" class="w-3 h-3 text-terracotta"></i>
-                        <span>Sin ediciones aún</span>
+                    <div class="mt-4 pt-3 border-t border-goldMuted/25 flex items-center justify-between text-xs text-inkSoft">
+                        <span id="author-signature" class="font-medium text-burgundy/85"></span>
+                        <span id="page-number-label" class="font-serif italic text-sm">Página 1 de 7</span>
                     </div>
-                    <span id="page-indicator-right" class="font-semibold text-burgundy">1 / 7</span>
                 </div>
             </div>
         </div>
 
-        <!-- Controles inferiores de navegación de páginas -->
-        <nav class="mt-5 flex items-center justify-between gap-4 no-print">
-            <button id="prev-btn" onclick="prevPage()" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-paper/95 border border-goldMuted/35 text-ink font-semibold text-sm shadow-sm hover:bg-white hover:shadow transition disabled:opacity-40 disabled:cursor-not-allowed">
-                <i data-lucide="chevron-left" class="w-4 h-4 text-terracotta"></i>
+        <!-- Controles de navegación entre páginas -->
+        <nav class="mt-4 flex items-center justify-between gap-3 no-print">
+            <button id="prev-btn" onclick="prevPage()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-paper/95 hover:bg-white border border-goldMuted/35 text-sm font-semibold text-ink shadow-sm disabled:opacity-40 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 <span>Anterior</span>
             </button>
 
-            <div class="hidden sm:flex items-center gap-1.5" id="page-dots"></div>
+            <span id="nav-indicator" class="text-xs font-semibold text-inkSoft uppercase tracking-widest">Mes 1 / 7</span>
 
-            <button id="next-btn" onclick="nextPage()" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-paper/95 border border-goldMuted/35 text-ink font-semibold text-sm shadow-sm hover:bg-white hover:shadow transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <button id="next-btn" onclick="nextPage()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-burgundy hover:bg-coverDark text-sm font-semibold text-paper shadow-sm disabled:opacity-40 transition">
                 <span>Siguiente</span>
-                <i data-lucide="chevron-right" class="w-4 h-4 text-terracotta"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
         </nav>
-    </section>
+    </main>
 
-    <!-- CONTENEDOR OCULTO SOLO PARA IMPRESIÓN / PDF -->
-    <div id="print-view" class="hidden print-only w-full max-w-4xl mx-auto p-6"></div>
-
-    <!-- ============================================================
-         SCRIPT PRINCIPAL CON FIREBASE CLOUD FIRESTORE EN TIEMPO REAL
-         ============================================================ -->
+    <!-- SCRIPT PRINCIPAL CON FIREBASE AUTH (GOOGLE) + FIRESTORE EN VIVO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import {
             getFirestore,
             collection,
@@ -466,7 +427,7 @@
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Configuración exacta de tu proyecto Firebase
+        // Configuración de tu proyecto Firebase
         const firebaseConfig = {
             apiKey: "AIzaSyDePxOseocVe9cbxUpRhM6SJFhrUx5Ac80",
             authDomain: "diarioweb-4e07b.firebaseapp.com",
@@ -477,148 +438,323 @@
             measurementId: "G-V3S7B6PCRZ"
         };
 
-        const STORAGE_KEY = 'raul_fanny_diario_mesaversario_v2';
-        const AUTHOR_KEY = 'raul_fanny_autor_actual';
         const START_DATE = new Date('2026-05-19T00:00:00');
-        const MOODS = [
-            { id: 'Especial', emoji: '✨' },
-            { id: 'Cita', emoji: '☕' },
-            { id: 'Risa', emoji: '😄' },
-            { id: 'Aventura', emoji: '🌿' },
-            { id: 'Carta', emoji: '💌' }
-        ];
+        const LOCAL_STORAGE_KEY = 'diario_raul_fanny_pages_v1';
+        const AUTHOR_KEY = 'diario_raul_fanny_author_v1';
+        const MOODS = ['Enamorados', 'Aventura', 'Risas', 'Acogedor', 'Inolvidable', 'Nostalgia'];
 
         const DEFAULT_PAGES = [
             {
-                id: 'mes-1', order: 1, chapter: 'Mes 1',
-                title: 'El comienzo de nuestra historia',
-                date: '19 May – 19 Jun 2026', location: 'Escribe aquí el lugar',
-                mood: 'Especial', caption: 'Nuestro primer mes juntos', rotation: -2, photo: '',
-                note: 'Aquí pueden escribir cómo empezó todo este primer mes, qué momento los hizo sonreír más y lo que quieren recordar siempre de estos primeros días juntos...'
+                id: 'mes-1',
+                order: 1,
+                label: 'Mes 1',
+                title: 'Nuestro comienzo',
+                date: '19 de junio de 2026',
+                location: 'El inicio de todo',
+                mood: 'Enamorados',
+                caption: 'El primer mes juntos',
+                photo: '',
+                note: 'Hoy celebramos nuestro primer mes. Todo se siente tan natural y bonito contigo que parece que nos conociéramos de toda la vida.',
+                updatedBy: 'Raúl & Fanny',
+                updatedAt: ''
             },
             {
-                id: 'mes-2', order: 2, chapter: 'Mes 2',
-                title: 'Nuestro segundo mes',
-                date: '19 Jun – 19 Jul 2026', location: 'Escribe aquí el lugar',
-                mood: 'Cita', caption: 'Un momento favorito del mes 2', rotation: 1.5, photo: '',
-                note: 'Espacio para recordar su cita favorita, una plática larga, una canción que descubrieron juntos o cualquier detalle bonito de junio y julio...'
+                id: 'mes-2',
+                order: 2,
+                label: 'Mes 2',
+                title: 'Risas sin parar',
+                date: '19 de julio de 2026',
+                location: 'Nuestra cita favorita',
+                mood: 'Risas',
+                caption: 'Coleccionando momentos',
+                photo: '',
+                note: 'Cada plática, cada broma y cada tarde a tu lado se ha vuelto mi parte favorita de la semana.',
+                updatedBy: 'Raúl & Fanny',
+                updatedAt: ''
             },
             {
-                id: 'mes-3', order: 3, chapter: 'Mes 3',
-                title: 'Tres meses de recuerdos',
-                date: '19 Jul – 19 Ago 2026', location: 'Escribe aquí el lugar',
-                mood: 'Risa', caption: 'Risas y complicidad', rotation: -1.5, photo: '',
-                note: 'Anoten aquí la broma interna que nació este mes, esa vez que no pararon de reír o lo que más agradecen el uno del otro...'
+                id: 'mes-3',
+                order: 3,
+                label: 'Mes 3',
+                title: 'Un trimestre contigo',
+                date: '19 de agosto de 2026',
+                location: '',
+                mood: 'Aventura',
+                caption: 'Tres meses de aventuras',
+                photo: '',
+                note: 'Ya son tres meses construyendo recuerdos juntos. Gracias por hacer que los días simples se sientan especiales.',
+                updatedBy: 'Raúl & Fanny',
+                updatedAt: ''
             },
             {
-                id: 'mes-4', order: 4, chapter: 'Mes 4',
-                title: 'Pequeñas grandes aventuras',
-                date: '19 Ago – 19 Sep 2026', location: 'Escribe aquí el lugar',
-                mood: 'Aventura', caption: 'Explorando juntos', rotation: 2, photo: '',
-                note: 'Cuéntense sobre algún plan nuevo que hicieron, una salida especial o un día inesperado que terminó siendo inolvidable...'
+                id: 'mes-4',
+                order: 4,
+                label: 'Mes 4',
+                title: 'Mi lugar seguro',
+                date: '19 de septiembre de 2026',
+                location: '',
+                mood: 'Acogedor',
+                caption: 'Paz y cariño',
+                photo: '',
+                note: 'Contigo aprendí que el mejor plan no siempre es salir: a veces basta un abrazo tuyo y buena compañía.',
+                updatedBy: 'Raúl & Fanny',
+                updatedAt: ''
             },
             {
-                id: 'mes-5', order: 5, chapter: 'Mes 5',
-                title: 'Cinco meses caminando juntos',
-                date: '19 Sep – 19 Oct 2026', location: 'Escribe aquí el lugar',
-                mood: 'Especial', caption: 'Mitad de camino a nuestro primer año', rotation: -2, photo: '',
-                note: 'Escriban cómo han crecido juntos en estos cinco meses y qué detalle pequeño de la semana los hizo sentir muy queridos...'
+                id: 'mes-5',
+                order: 5,
+                label: 'Mes 5',
+                title: 'Cinco meses de magia',
+                date: '19 de octubre de 2026',
+                location: '',
+                mood: 'Inolvidable',
+                caption: 'Cada día mejor',
+                photo: '',
+                note: 'Me encanta cómo nos cuidamos y nos apoyamos en todo. Gracias por ser tú y por elegirme cada día.',
+                updatedBy: 'Raúl & Fanny',
+                updatedAt: ''
             },
             {
-                id: 'mes-6', order: 6, chapter: 'Mes 6',
-                title: '¡Medio año juntos!',
-                date: '19 Oct – 19 Nov 2026', location: 'Escribe aquí el lugar',
-                mood: 'Carta', caption: 'Celebrando 6 meses', rotation: 1, photo: '',
-                note: 'Un espacio especial para celebrar medio año: una mini carta de agradecimiento, sus fotos favoritas hasta ahora y deseos para los meses que vienen...'
+                id: 'mes-6',
+                order: 6,
+                label: 'Mes 6',
+                title: 'Medio año juntos',
+                date: '19 de noviembre de 2026',
+                location: '',
+                mood: 'Enamorados',
+                caption: 'Seis meses contigo',
+                photo: '',
+                note: '¡Medio año! Miro atrás y me sorprende lo mucho que hemos crecido y todo lo que hemos vivido en tan poco tiempo.',
+                updatedBy: 'Raúl & Fanny',
+                updatedAt: ''
             },
             {
-                id: 'mes-7', order: 7, chapter: 'Mes 7',
-                title: 'Felices 7 meses, mi amor',
-                date: '19 Nov – 19 Dic 2026', location: 'Escribe aquí el lugar',
-                mood: 'Carta', caption: '19 de diciembre de 2026', rotation: -1.5, photo: '',
-                note: '¡Felices 7 meses, Raúl & Fanny! Escriban aquí lo que sienten hoy, sus planes para cerrar el año juntos y todo lo que esperan seguir construyendo...'
+                id: 'mes-7',
+                order: 7,
+                label: 'Mes 7',
+                title: 'Feliz 7° mesaversario',
+                date: '19 de diciembre de 2026',
+                location: '',
+                mood: 'Inolvidable',
+                caption: 'Por muchos meses más',
+                photo: '',
+                note: 'Feliz mesaversario, Fanny. Este diario es para que nunca olvidemos lo bonito que es amarnos y seguir escribiendo nuestra historia.',
+                updatedBy: 'Raúl',
+                updatedAt: ''
             }
         ];
 
-        // Inicialización de Firebase y estado global
+        let auth = null;
+        let googleProvider = null;
         let db = null;
         let recuerdosRef = null;
+        let unsubscribeSnapshot = null;
+        let currentUser = null;
         let pages = [];
         let currentIndex = 0;
         let currentAuthor = localStorage.getItem(AUTHOR_KEY) || '';
-        let saveTimers = {};
+        let saveTimer = null;
         let isEditingInput = false;
 
         try {
             const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            googleProvider = new GoogleAuthProvider();
             db = getFirestore(app);
             recuerdosRef = collection(db, 'recuerdos');
         } catch (err) {
             console.warn('No se pudo inicializar Firebase:', err);
         }
 
-        // ============================================================
-        // INDICADOR DE CONEXIÓN EN VIVO
-        // ============================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colorClass = type === 'error'
+                ? 'bg-red-700 text-white'
+                : type === 'success'
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-ink text-paper';
+            toast.className = `${colorClass} px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold pointer-events-auto transition opacity-0 translate-y-2`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
         function setSyncStatus(state, text) {
             const dot = document.getElementById('sync-dot');
             const label = document.getElementById('sync-text');
             if (!dot || !label) return;
-            dot.className = 'w-2 h-2 rounded-full';
-            if (state === 'live') {
-                dot.classList.add('bg-emerald-500');
-            } else if (state === 'saving') {
-                dot.classList.add('bg-amber-500', 'animate-pulse');
-            } else {
-                dot.classList.add('bg-rose-500');
-            }
+            dot.className = 'w-2 h-2 rounded-full ' + (
+                state === 'live' ? 'bg-emerald-500' :
+                state === 'saving' ? 'bg-amber-400 animate-pulse' :
+                'bg-rose-500'
+            );
             label.textContent = text;
         }
 
-        // ============================================================
-        // RESPALDO LOCAL (FALLBACK)
-        // ============================================================
-        function loadLocalFallback() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-                }
-            } catch (e) {}
-            return JSON.parse(JSON.stringify(DEFAULT_PAGES));
+        function updateLiveCounter() {
+            const now = new Date();
+            const diffMs = Math.max(0, now - START_DATE);
+            let months = (now.getFullYear() - START_DATE.getFullYear()) * 12 + (now.getMonth() - START_DATE.getMonth());
+            if (now.getDate() < START_DATE.getDate()) months -= 1;
+            months = Math.max(0, months);
+
+            const anchor = new Date(START_DATE);
+            anchor.setMonth(anchor.getMonth() + months);
+            const remMs = Math.max(0, now - anchor);
+            const days = Math.floor(remMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((remMs / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((remMs / (1000 * 60)) % 60);
+
+            const elM = document.getElementById('cnt-months');
+            const elD = document.getElementById('cnt-days');
+            const elH = document.getElementById('cnt-hours');
+            const elMin = document.getElementById('cnt-mins');
+            if (elM) elM.textContent = String(months);
+            if (elD) elD.textContent = String(days);
+            if (elH) elH.textContent = String(hours);
+            if (elMin) elMin.textContent = String(mins);
         }
 
         function saveLocalFallback() {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(pages));
-            } catch (e) {}
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(pages));
+            } catch (e) {
+                console.warn('No se pudo guardar copia local:', e);
+            }
         }
 
-        // ============================================================
-        // SINCRONIZACIÓN EN TIEMPO REAL CON FIRESTORE (onSnapshot)
-        // ============================================================
+        function loadLocalFallback() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.warn('Error leyendo copia local:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_PAGES));
+        }
+
+        function showAuthScreen(mode = 'login', email = '') {
+            document.getElementById('auth-view').classList.remove('hidden');
+            document.getElementById('cover-view').classList.add('hidden');
+            document.getElementById('book-view').classList.add('hidden');
+            document.getElementById('top-toolbar').classList.add('hidden');
+            document.getElementById('top-toolbar').classList.remove('flex');
+            document.getElementById('user-session-bar').classList.add('hidden');
+            document.getElementById('user-session-bar').classList.remove('flex');
+
+            const loginBox = document.getElementById('auth-login-box');
+            const deniedBox = document.getElementById('auth-denied-box');
+            if (mode === 'denied') {
+                loginBox.classList.add('hidden');
+                deniedBox.classList.remove('hidden');
+                deniedBox.classList.add('flex');
+                document.getElementById('auth-denied-email').textContent = email ? `Cuenta: ${email}` : '';
+            } else {
+                loginBox.classList.remove('hidden');
+                deniedBox.classList.add('hidden');
+                deniedBox.classList.remove('flex');
+            }
+            lucide.createIcons();
+        }
+
+        function showAppAfterAuth(user) {
+            document.getElementById('auth-view').classList.add('hidden');
+            const sessionBar = document.getElementById('user-session-bar');
+            sessionBar.classList.remove('hidden');
+            sessionBar.classList.add('flex');
+
+            const displayName = user.displayName || user.email?.split('@')[0] || 'Usuario';
+            document.getElementById('user-display-name').textContent = displayName;
+
+            const avatar = document.getElementById('user-avatar');
+            const fallback = document.getElementById('user-avatar-fallback');
+            if (user.photoURL) {
+                avatar.src = user.photoURL;
+                avatar.classList.remove('hidden');
+                fallback.classList.add('hidden');
+            } else {
+                avatar.classList.add('hidden');
+                fallback.classList.remove('hidden');
+                fallback.textContent = displayName.charAt(0).toUpperCase();
+            }
+
+            const lowerName = displayName.toLowerCase();
+            if (lowerName.includes('fanny')) {
+                currentAuthor = 'Fanny';
+            } else if (lowerName.includes('raul') || lowerName.includes('raúl')) {
+                currentAuthor = 'Raúl';
+            } else {
+                currentAuthor = displayName;
+            }
+            localStorage.setItem(AUTHOR_KEY, currentAuthor);
+
+            if (document.getElementById('book-view').classList.contains('hidden')) {
+                document.getElementById('cover-view').classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        window.signInWithGoogle = async function() {
+            if (!auth || !googleProvider) {
+                showToast('No se pudo conectar con Google Auth.', 'error');
+                return;
+            }
+            const btn = document.getElementById('google-signin-btn');
+            const errMsg = document.getElementById('auth-error-msg');
+            errMsg.classList.add('hidden');
+            btn.disabled = true;
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                console.warn('Error en signInWithPopup:', err);
+                errMsg.textContent = err.code === 'auth/popup-closed-by-user'
+                    ? 'Se cerró la ventana de Google antes de iniciar sesión.'
+                    : 'No se pudo iniciar sesión con Google. Intenta de nuevo.';
+                errMsg.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.signOutUser = async function() {
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            pages = [];
+            currentUser = null;
+            if (auth) {
+                try {
+                    await signOut(auth);
+                } catch (err) {
+                    console.warn('Error al cerrar sesión:', err);
+                }
+            }
+            showAuthScreen('login');
+        };
+
         async function seedInitialPagesToFirestore() {
-            if (!db) return;
-            setSyncStatus('saving', 'Creando 7 meses...');
-            for (const p of DEFAULT_PAGES) {
-                await setDoc(doc(db, 'recuerdos', p.id), {
-                    ...p,
-                    actualizadoPor: currentAuthor || 'Sistema',
-                    actualizadoEn: new Date().toISOString()
-                });
+            for (const page of DEFAULT_PAGES) {
+                await setDoc(doc(db, 'recuerdos', page.id), page);
             }
         }
 
         function startRealtimeSync() {
-            if (!recuerdosRef) {
-                pages = loadLocalFallback();
-                setSyncStatus('offline', 'Modo local');
-                renderCurrentPage();
-                return;
-            }
+            if (!currentUser || !recuerdosRef) return;
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
 
-            onSnapshot(recuerdosRef, async (snapshot) => {
+            setSyncStatus('saving', 'Sincronizando...');
+            unsubscribeSnapshot = onSnapshot(recuerdosRef, async (snapshot) => {
                 if (snapshot.empty) {
                     pages = JSON.parse(JSON.stringify(DEFAULT_PAGES));
                     saveLocalFallback();
@@ -627,6 +763,10 @@
                         await seedInitialPagesToFirestore();
                         setSyncStatus('live', 'Sincronizado en vivo');
                     } catch (e) {
+                        if (e?.code === 'permission-denied') {
+                            showAuthScreen('denied', currentUser?.email || '');
+                            return;
+                        }
                         setSyncStatus('offline', 'Sin conexión (local)');
                     }
                     return;
@@ -643,532 +783,366 @@
                 saveLocalFallback();
                 setSyncStatus('live', 'Sincronizado en vivo');
 
-                // Re-renderizar sin interrumpir el cursor si el usuario está escribiendo
                 if (!isEditingInput) {
                     renderCurrentPage();
                 } else {
                     updateLastEditedBadge(pages[currentIndex]);
                 }
+                renderIndexList();
             }, (error) => {
                 console.warn('Error en onSnapshot Firestore:', error);
+                if (error?.code === 'permission-denied') {
+                    if (unsubscribeSnapshot) {
+                        unsubscribeSnapshot();
+                        unsubscribeSnapshot = null;
+                    }
+                    pages = [];
+                    showAuthScreen('denied', currentUser?.email || '');
+                    return;
+                }
                 if (pages.length === 0) pages = loadLocalFallback();
                 setSyncStatus('offline', 'Sin conexión (local)');
                 renderCurrentPage();
+                renderIndexList();
                 showToast('No se pudo conectar con la nube. Usando copia local.', 'error');
             });
         }
 
-        // Guardar un documento específico en Firestore
-        async function savePageToFirestore(pageObj) {
-            saveLocalFallback();
-            if (!db || !pageObj?.id) {
-                setSyncStatus('offline', 'Guardado local');
-                return;
-            }
-            setSyncStatus('saving', 'Guardando...');
-            try {
-                const payload = {
-                    ...pageObj,
-                    actualizadoPor: currentAuthor || 'Raúl o Fanny',
-                    actualizadoEn: new Date().toISOString()
-                };
-                pageObj.actualizadoPor = payload.actualizadoPor;
-                pageObj.actualizadoEn = payload.actualizadoEn;
-
-                await setDoc(doc(db, 'recuerdos', String(pageObj.id)), payload);
-                setSyncStatus('live', 'Sincronizado en vivo');
-                updateLastEditedBadge(pageObj);
-            } catch (e) {
-                console.error('Error guardando en Firestore:', e);
-                setSyncStatus('offline', 'Sin conexión (local)');
-                showToast('Guardado solo en este dispositivo (sin conexión).', 'error');
-            }
-        }
-
-        // ============================================================
-        // IDENTIDAD DEL AUTOR ("¿Quién está escribiendo hoy?")
-        // ============================================================
-        function updateAuthorChip() {
-            const chip = document.getElementById('author-chip-name');
-            if (chip) chip.textContent = currentAuthor || 'Elegir';
-        }
-
-        window.openAuthorModal = function(canClose = false) {
-            const modal = document.getElementById('author-modal');
-            const closeBtn = document.getElementById('author-modal-close');
-            if (canClose && currentAuthor) closeBtn.classList.remove('hidden');
-            else closeBtn.classList.add('hidden');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        };
-
-        window.closeAuthorModal = function() {
-            const modal = document.getElementById('author-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.selectAuthor = function(name) {
-            currentAuthor = name;
-            localStorage.setItem(AUTHOR_KEY, name);
-            updateAuthorChip();
-            closeAuthorModal();
-            showToast(`¡Hola, ${name}! Ya puedes escribir en el diario ✨`);
-        };
-
-        // ============================================================
-        // CONTADOR EN VIVO DESDE EL 19 DE MAYO DE 2026
-        // ============================================================
-        function updateLiveCounter() {
-            const now = new Date();
-            let years = now.getFullYear() - START_DATE.getFullYear();
-            let months = now.getMonth() - START_DATE.getMonth();
-            let days = now.getDate() - START_DATE.getDate();
-
-            if (days < 0) {
-                months -= 1;
-                const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-                days += prevMonthLastDay;
-            }
-            if (months < 0) {
-                years -= 1;
-                months += 12;
-            }
-            if (years < 0) { years = 0; months = 0; days = 0; }
-
-            document.getElementById('cnt-years').textContent = years;
-            document.getElementById('cnt-months').textContent = months;
-            document.getElementById('cnt-days').textContent = days;
-            document.getElementById('cnt-hours').textContent = String(now.getHours()).padStart(2, '0');
-            document.getElementById('cnt-minutes').textContent = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('cnt-seconds').textContent = String(now.getSeconds()).padStart(2, '0');
-        }
-
-        // ============================================================
-        // NAVEGACIÓN Y VISTAS
-        // ============================================================
-        window.openBook = function() {
-            document.getElementById('cover-view').classList.add('hidden');
-            document.getElementById('top-toolbar').classList.remove('hidden');
-            document.getElementById('book-view').classList.remove('hidden');
-            renderCurrentPage();
-            lucide.createIcons();
-            if (!currentAuthor) openAuthorModal(false);
-        };
-
-        window.showCover = function() {
-            document.getElementById('book-view').classList.add('hidden');
-            document.getElementById('top-toolbar').classList.add('hidden');
-            document.getElementById('cover-view').classList.remove('hidden');
-            updateLiveCounter();
-        };
-
-        window.toggleIndexDrawer = function(show) {
-            const drawer = document.getElementById('index-drawer');
-            const backdrop = document.getElementById('index-drawer-backdrop');
-            if (show) {
-                renderIndexList();
-                backdrop.classList.remove('hidden');
-                drawer.classList.remove('-translate-x-full');
-            } else {
-                backdrop.classList.add('hidden');
-                drawer.classList.add('-translate-x-full');
-            }
-        };
-
-        window.goToPage = function(index) {
-            if (index < 0 || index >= pages.length) return;
-            currentIndex = index;
-            const spread = document.getElementById('book-spread');
-            spread.classList.remove('animate-page');
-            void spread.offsetWidth;
-            spread.classList.add('animate-page');
-            renderCurrentPage();
-        };
-
-        window.prevPage = () => goToPage(currentIndex - 1);
-        window.nextPage = () => goToPage(currentIndex + 1);
-
-        // ============================================================
-        // RENDERIZADO DE LA PÁGINA ACTUAL
-        // ============================================================
-        function formatTimestamp(iso) {
-            if (!iso) return '';
-            try {
-                const d = new Date(iso);
-                return d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }) + ' ' +
-                       d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-            } catch {
-                return '';
-            }
-        }
-
-        function updateLastEditedBadge(p) {
+        function updateLastEditedBadge(page) {
             const badge = document.getElementById('last-edited-badge');
-            if (!badge) return;
-            if (p && p.actualizadoPor) {
-                const when = formatTimestamp(p.actualizadoEn);
-                badge.innerHTML = `<i data-lucide="pen-line" class="w-3 h-3 text-terracotta"></i>
-                    <span>Editado por <strong class="text-ink">${p.actualizadoPor}</strong>${when ? ' • ' + when : ''}</span>`;
+            const sig = document.getElementById('author-signature');
+            if (!page) return;
+            if (page.updatedAt) {
+                const dateObj = new Date(page.updatedAt);
+                const timeStr = isNaN(dateObj.getTime()) ? '' : dateObj.toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+                badge.textContent = timeStr ? `Editado ${timeStr}` : '';
             } else {
-                badge.innerHTML = `<i data-lucide="pen-line" class="w-3 h-3 text-terracotta"></i><span>Sin ediciones aún</span>`;
+                badge.textContent = '';
             }
-            lucide.createIcons();
+            sig.textContent = page.updatedBy ? `Última firma: ${page.updatedBy}` : '';
+        }
+
+        function renderMoodButtons(selectedMood) {
+            const container = document.getElementById('mood-selector');
+            container.innerHTML = '';
+            MOODS.forEach((mood) => {
+                const active = mood === selectedMood;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = mood;
+                btn.className = active
+                    ? 'px-3 py-1 rounded-full text-xs font-semibold bg-burgundy text-paper shadow-sm transition'
+                    : 'px-3 py-1 rounded-full text-xs font-semibold bg-paper border border-goldMuted/35 text-inkSoft hover:border-burgundy/50 transition';
+                btn.onclick = () => {
+                    if (!pages[currentIndex]) return;
+                    pages[currentIndex].mood = mood;
+                    renderMoodButtons(mood);
+                    scheduleSave();
+                };
+                container.appendChild(btn);
+            });
         }
 
         function renderCurrentPage() {
-            if (!pages.length) return;
-            const p = pages[currentIndex];
-            if (!p) return;
+            if (!pages || pages.length === 0) return;
+            const page = pages[currentIndex];
+            if (!page) return;
 
-            document.getElementById('page-chapter-badge').textContent = p.chapter || `Recuerdo ${currentIndex + 1}`;
-            document.getElementById('page-title').value = p.title || '';
-            document.getElementById('page-date').value = p.date || '';
-            document.getElementById('page-location').value = p.location || '';
-            document.getElementById('page-note').value = p.note || '';
-            document.getElementById('page-caption').value = p.caption || '';
-
-            // Polaroid
-            const polaroid = document.getElementById('polaroid-container');
-            polaroid.style.transform = `rotate(${p.rotation || 0}deg)`;
+            document.getElementById('page-chapter-badge').textContent = page.label || `Mes ${currentIndex + 1}`;
+            document.getElementById('page-title').value = page.title || '';
+            document.getElementById('page-date').value = page.date || '';
+            document.getElementById('page-location').value = page.location || '';
+            document.getElementById('page-caption').value = page.caption || '';
+            document.getElementById('page-note').value = page.note || '';
 
             const img = document.getElementById('page-photo');
             const placeholder = document.getElementById('photo-placeholder');
-            const overlay = document.getElementById('photo-overlay');
-            const removeBtn = document.getElementById('remove-photo-btn');
-
-            if (p.photo) {
-                img.src = p.photo;
+            if (page.photo) {
+                img.src = page.photo;
                 img.classList.remove('hidden');
                 placeholder.classList.add('hidden');
-                overlay.classList.remove('hidden');
-                removeBtn.classList.remove('hidden');
             } else {
                 img.src = '';
                 img.classList.add('hidden');
                 placeholder.classList.remove('hidden');
-                overlay.classList.add('hidden');
-                removeBtn.classList.add('hidden');
             }
 
-            // Etiquetas mood
-            const moodContainer = document.getElementById('mood-selector');
-            moodContainer.innerHTML = MOODS.map(m => {
-                const active = p.mood === m.id;
-                return `
-                    <button onclick="setMood('${m.id}')" 
-                        class="px-2 py-1 rounded-full text-[11px] font-semibold border transition flex items-center gap-1 ${active ? 'bg-burgundy text-white border-burgundy shadow-sm' : 'bg-white/75 text-inkSoft border-goldMuted/25 hover:bg-white'}">
-                        <span>${m.emoji}</span>
-                        <span>${m.id}</span>
-                    </button>
-                `;
-            }).join('');
+            renderMoodButtons(page.mood || 'Enamorados');
+            updateLastEditedBadge(page);
 
-            updateLastEditedBadge(p);
-
-            document.getElementById('left-page-number').textContent = `Página ${currentIndex + 1}`;
-            document.getElementById('page-indicator-right').textContent = `${currentIndex + 1} / ${pages.length}`;
+            document.getElementById('page-number-label').textContent = `Página ${currentIndex + 1} de ${pages.length}`;
+            document.getElementById('nav-indicator').textContent = `${page.label || 'Mes'} • ${currentIndex + 1} / ${pages.length}`;
             document.getElementById('prev-btn').disabled = currentIndex === 0;
-            document.getElementById('next-btn').disabled = currentIndex === pages.length - 1;
-
-            const dotsContainer = document.getElementById('page-dots');
-            dotsContainer.innerHTML = pages.map((_, idx) => `
-                <button onclick="goToPage(${idx})" title="Ir a página ${idx + 1}" 
-                    class="h-2.5 rounded-full transition-all ${idx === currentIndex ? 'w-7 bg-burgundy' : 'w-2.5 bg-goldMuted/40 hover:bg-goldMuted'}"></button>
-            `).join('');
+            document.getElementById('next-btn').disabled = currentIndex >= pages.length - 1;
 
             lucide.createIcons();
         }
 
         function renderIndexList() {
             const list = document.getElementById('index-list');
-            list.innerHTML = pages.map((p, idx) => {
-                const active = idx === currentIndex;
-                return `
-                    <button onclick="goToPage(${idx}); toggleIndexDrawer(false);" 
-                        class="w-full text-left p-3 rounded-xl border transition flex items-center gap-3 ${active ? 'bg-terracotta/10 border-terracotta/40' : 'bg-white/60 border-transparent hover:bg-white hover:border-goldMuted/25'}">
-                        <div class="w-10 h-10 rounded-lg bg-paperDark flex items-center justify-center shrink-0 overflow-hidden border border-goldMuted/25">
-                            ${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover">` : `<span class="font-serif font-bold text-burgundy text-sm">${idx + 1}</span>`}
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="text-[10px] uppercase tracking-wider font-bold text-terracotta">${p.chapter || 'Recuerdo'}</div>
-                            <div class="font-serif font-bold text-ink truncate text-base leading-tight">${p.title || 'Sin título'}</div>
-                            <div class="text-[11px] text-inkSoft truncate">${p.actualizadoPor ? 'Por ' + p.actualizadoPor : (p.date || '')}</div>
-                        </div>
-                    </button>
+            const count = document.getElementById('index-count');
+            if (!list || !count) return;
+            count.textContent = `${pages.length} ${pages.length === 1 ? 'capítulo' : 'capítulos'}`;
+            list.innerHTML = '';
+
+            pages.forEach((p, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = idx === currentIndex;
+                btn.className = isActive
+                    ? 'w-full text-left p-3 rounded-xl bg-burgundy text-paper shadow-sm transition'
+                    : 'w-full text-left p-3 rounded-xl bg-paperWarm/70 hover:bg-roseDust/35 text-ink transition';
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-goldMuted' : 'text-burgundy'}">${p.label || `Mes ${idx + 1}`}</span>
+                        <span class="text-[11px] opacity-80">${p.date || ''}</span>
+                    </div>
+                    <div class="font-serif text-lg font-bold truncate">${p.title || 'Sin título'}</div>
                 `;
-            }).join('');
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderCurrentPage();
+                    toggleIndex(false);
+                };
+                list.appendChild(btn);
+            });
         }
 
-        // ============================================================
-        // EDICIÓN CON DEBOUNCE (GUARDA AUTOMÁTICAMENTE EN FIRESTORE)
-        // ============================================================
-        window.handleFieldInput = function(field, value) {
-            const p = pages[currentIndex];
-            if (!p) return;
-            p[field] = value;
+        function collectCurrentPageFields() {
+            const page = pages[currentIndex];
+            if (!page) return null;
+            page.title = document.getElementById('page-title').value;
+            page.date = document.getElementById('page-date').value;
+            page.location = document.getElementById('page-location').value;
+            page.caption = document.getElementById('page-caption').value;
+            page.note = document.getElementById('page-note').value;
+            page.updatedBy = currentAuthor || currentUser?.displayName || 'Raúl & Fanny';
+            page.updatedAt = new Date().toISOString();
+            return page;
+        }
+
+        async function persistPage(page) {
+            if (!page) return;
             saveLocalFallback();
+            if (!db || !currentUser) return;
+            setSyncStatus('saving', 'Guardando...');
+            try {
+                await setDoc(doc(db, 'recuerdos', String(page.id)), page);
+                setSyncStatus('live', 'Sincronizado en vivo');
+            } catch (err) {
+                console.warn('Error guardando en Firestore:', err);
+                setSyncStatus('offline', 'Error al guardar (local)');
+                showToast('No se pudo guardar en la nube. Verifica tu conexión.', 'error');
+            }
+        }
 
-            // Debounce de 650ms para no saturar escrituras mientras teclean
-            clearTimeout(saveTimers[p.id]);
-            setSyncStatus('saving', 'Escribiendo...');
-            saveTimers[p.id] = setTimeout(() => {
-                savePageToFirestore(p);
-            }, 650);
+        window.scheduleSave = function() {
+            const page = collectCurrentPageFields();
+            if (!page) return;
+            updateLastEditedBadge(page);
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                persistPage(page);
+            }, 600);
         };
 
-        window.setMood = function(moodId) {
-            const p = pages[currentIndex];
-            if (!p) return;
-            p.mood = moodId;
-            renderCurrentPage();
-            savePageToFirestore(p);
-        };
-
-        window.rotatePolaroid = function(delta) {
-            const p = pages[currentIndex];
-            if (!p) return;
-            const nextRot = Math.max(-8, Math.min(8, (Number(p.rotation) || 0) + delta));
-            p.rotation = nextRot;
-            document.getElementById('polaroid-container').style.transform = `rotate(${nextRot}deg)`;
-            savePageToFirestore(p);
-        };
-
-        // ============================================================
-        // COMPRESIÓN DE IMAGEN EN CLIENTE (MÁX 800px, JPEG 0.72)
-        // ============================================================
-        window.handlePhotoUpload = function(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = async function() {
-                    const maxDim = 800;
-                    let width = img.width;
-                    let height = img.height;
-                    if (width > maxDim || height > maxDim) {
-                        if (width > height) {
-                            height = Math.round((height * maxDim) / width);
-                            width = maxDim;
-                        } else {
-                            width = Math.round((width * maxDim) / height);
-                            height = maxDim;
-                        }
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-
-                    const p = pages[currentIndex];
-                    p.photo = compressedDataUrl;
-                    renderCurrentPage();
-                    await savePageToFirestore(p);
-                    showToast('Foto comprimida y sincronizada para ambos ✨');
+        function compressImage(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('No se pudo leer la imagen'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Formato de imagen inválido'));
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
                 };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.handlePhotoUpload = async function(event) {
+            const file = event.target.files?.[0];
+            if (!file || !pages[currentIndex]) return;
+            try {
+                setSyncStatus('saving', 'Procesando foto...');
+                const compressed = await compressImage(file, 800, 0.72);
+                pages[currentIndex].photo = compressed;
+                pages[currentIndex].updatedBy = currentAuthor || 'Raúl & Fanny';
+                pages[currentIndex].updatedAt = new Date().toISOString();
+                renderCurrentPage();
+                await persistPage(pages[currentIndex]);
+                showToast('Foto guardada y sincronizada.', 'success');
+            } catch (err) {
+                console.warn('Error al subir foto:', err);
+                showToast('No se pudo procesar la foto.', 'error');
+            } finally {
+                event.target.value = '';
+            }
         };
 
-        window.removeCurrentPhoto = async function() {
-            const p = pages[currentIndex];
-            if (!p) return;
-            p.photo = '';
+        window.openBook = function() {
+            document.getElementById('cover-view').classList.add('hidden');
+            document.getElementById('book-view').classList.remove('hidden');
+            const toolbar = document.getElementById('top-toolbar');
+            toolbar.classList.remove('hidden');
+            toolbar.classList.add('flex');
             renderCurrentPage();
-            await savePageToFirestore(p);
-            showToast('Foto quitada de esta página');
+            renderIndexList();
         };
 
-        // ============================================================
-        // AGREGAR Y ELIMINAR PÁGINAS EN FIRESTORE
-        // ============================================================
+        window.closeBook = function() {
+            document.getElementById('book-view').classList.add('hidden');
+            const toolbar = document.getElementById('top-toolbar');
+            toolbar.classList.add('hidden');
+            toolbar.classList.remove('flex');
+            document.getElementById('cover-view').classList.remove('hidden');
+        };
+
+        window.toggleIndex = function(force) {
+            const drawer = document.getElementById('index-drawer');
+            const backdrop = document.getElementById('index-backdrop');
+            const isOpen = !drawer.classList.contains('-translate-x-full');
+            const shouldOpen = typeof force === 'boolean' ? force : !isOpen;
+            if (shouldOpen) {
+                renderIndexList();
+                drawer.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        };
+
+        window.prevPage = function() {
+            if (currentIndex > 0) {
+                currentIndex -= 1;
+                renderCurrentPage();
+            }
+        };
+
+        window.nextPage = function() {
+            if (currentIndex < pages.length - 1) {
+                currentIndex += 1;
+                renderCurrentPage();
+            }
+        };
+
         window.addNewPage = async function() {
-            const maxOrder = pages.reduce((acc, item) => Math.max(acc, item.order || 0), 0);
-            const newNum = pages.length + 1;
+            const nextNum = pages.length + 1;
             const newPage = {
-                id: 'recuerdo-' + Date.now(),
-                order: maxOrder + 1,
-                chapter: `Capítulo ${newNum}`,
-                title: 'Nuevo recuerdo juntos',
-                date: 'Escribe la fecha',
-                location: 'Escribe aquí el lugar',
-                mood: 'Especial',
-                caption: 'Un momento para recordar',
-                rotation: Number((Math.random() * 4 - 2).toFixed(1)),
+                id: `mes-${Date.now()}`,
+                order: pages.length > 0 ? Math.max(...pages.map(p => p.order ?? 0)) + 1 : 1,
+                label: `Mes ${nextNum}`,
+                title: `Nuestro mes ${nextNum}`,
+                date: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }),
+                location: '',
+                mood: 'Enamorados',
+                caption: 'Un nuevo recuerdo juntos',
                 photo: '',
-                note: 'Escribe aquí la historia de este nuevo momento juntos...',
-                actualizadoPor: currentAuthor || 'Raúl o Fanny',
-                actualizadoEn: new Date().toISOString()
+                note: '',
+                updatedBy: currentAuthor || 'Raúl & Fanny',
+                updatedAt: new Date().toISOString()
             };
             pages.push(newPage);
             currentIndex = pages.length - 1;
-            renderCurrentPage();
-            await savePageToFirestore(newPage);
-            showToast('Nueva página agregada para ambos 📖');
+            openBook();
+            await persistPage(newPage);
+            showToast('Nuevo capítulo creado.', 'success');
         };
 
         window.requestDeleteCurrentPage = function() {
             if (pages.length <= 1) {
-                showToast('Tu diario debe tener al menos una página.', 'error');
+                showToast('El diario debe tener al menos una página.', 'error');
                 return;
             }
-            const target = pages[currentIndex];
             const modal = document.getElementById('confirm-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-
-            document.getElementById('confirm-accept').onclick = async () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+            const btn = document.getElementById('confirm-delete-btn');
+            btn.onclick = async () => {
+                const target = pages[currentIndex];
+                closeConfirmModal();
+                if (!target) return;
                 pages.splice(currentIndex, 1);
-                if (currentIndex >= pages.length) currentIndex = pages.length - 1;
+                if (currentIndex >= pages.length) currentIndex = Math.max(0, pages.length - 1);
                 saveLocalFallback();
                 renderCurrentPage();
-
-                if (db && target?.id) {
-                    setSyncStatus('saving', 'Eliminando...');
+                renderIndexList();
+                if (db && currentUser) {
                     try {
                         await deleteDoc(doc(db, 'recuerdos', String(target.id)));
-                        setSyncStatus('live', 'Sincronizado en vivo');
-                    } catch (e) {
-                        setSyncStatus('offline', 'Sin conexión');
+                        showToast('Página eliminada.', 'success');
+                    } catch (err) {
+                        console.warn('Error borrando documento:', err);
+                        showToast('No se pudo eliminar en la nube.', 'error');
                     }
                 }
-                showToast('Página eliminada del diario');
-            };
-
-            document.getElementById('confirm-cancel').onclick = () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
             };
         };
 
-        // ============================================================
-        // EXPORTAR / IMPORTAR RESPALDO JSON
-        // ============================================================
-        window.exportJournalJSON = function() {
-            const dataStr = JSON.stringify(pages, null, 2);
-            const blob = new Blob([dataStr], { type: 'application/json' });
+        window.closeConfirmModal = function() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.exportBackupJSON = function() {
+            const blob = new Blob([JSON.stringify(pages, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `diario-raul-y-fanny-${new Date().toISOString().slice(0,10)}.json`;
+            a.download = `diario-raul-fanny-${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(a);
             a.click();
-            document.body.removeChild(a);
+            a.remove();
             URL.revokeObjectURL(url);
-            showToast('Respaldo JSON descargado 💾');
+            showToast('Respaldo JSON descargado.', 'success');
         };
 
-        window.triggerImportJSON = function() {
-            document.getElementById('import-json-input').click();
-        };
-
-        window.importJournalJSON = function(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async function(e) {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    if (Array.isArray(imported) && imported.length > 0) {
-                        pages = imported.map((p, i) => ({ ...p, order: p.order ?? i + 1 }));
-                        currentIndex = 0;
-                        renderCurrentPage();
-                        toggleIndexDrawer(false);
-                        for (const p of pages) {
-                            await savePageToFirestore(p);
-                        }
-                        showToast('Diario restaurado y sincronizado ✨');
-                    } else {
-                        showToast('El archivo no tiene el formato válido.', 'error');
-                    }
-                } catch {
-                    showToast('No se pudo leer el archivo JSON.', 'error');
-                }
-            };
-            reader.readAsText(file);
-            event.target.value = '';
-        };
-
-        // ============================================================
-        // IMPRESIÓN LIMPIA / PDF
-        // ============================================================
-        window.addEventListener('beforeprint', () => {
-            const printView = document.getElementById('print-view');
-            printView.innerHTML = `
-                <div class="text-center py-12 page-break border-b border-goldMuted/30">
-                    <h1 class="font-serif text-5xl font-bold text-ink">Raúl & Fanny</h1>
-                    <p class="font-hand text-2xl text-terracotta mt-2">Nuestro Diario de Mesaversarios</p>
-                    <p class="text-sm text-inkSoft mt-4">Juntos desde el 19 de mayo de 2026</p>
-                </div>
-                ${pages.map((p, i) => `
-                    <div class="py-8 ${i < pages.length - 1 ? 'page-break' : ''} border-b border-goldMuted/20">
-                        <div class="text-xs uppercase tracking-widest text-terracotta font-bold mb-1">${p.chapter || `Recuerdo ${i + 1}`} • ${p.mood || ''}</div>
-                        <h2 class="font-serif text-3xl font-bold text-ink mb-2">${p.title || ''}</h2>
-                        <div class="text-xs text-inkSoft mb-4">${p.date || ''} ${p.location ? ' • ' + p.location : ''}</div>
-                        ${p.photo ? `<div class="mb-4 max-w-sm"><img src="${p.photo}" class="w-full rounded border p-2 bg-white shadow-sm"><p class="text-center font-hand text-sm mt-1">${p.caption || ''}</p></div>` : ''}
-                        <p class="font-hand text-lg text-ink whitespace-pre-line leading-relaxed">${p.note || ''}</p>
-                        ${p.actualizadoPor ? `<p class="text-[11px] text-inkSoft mt-4">Última edición por ${p.actualizadoPor}</p>` : ''}
-                    </div>
-                `).join('')}
-            `;
-        });
-
-        // ============================================================
-        // NOTIFICACIONES TOAST
-        // ============================================================
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold border transition-all duration-300 pointer-events-auto ${
-                type === 'error'
-                    ? 'bg-red-50 text-red-700 border-red-200'
-                    : 'bg-paper text-ink border-goldMuted/45'
-            }`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // Evitar que onSnapshot sobreescriba el campo mientras alguien está tecleando
-        document.addEventListener('focusin', (e) => {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-                isEditingInput = true;
-            }
-        });
-        document.addEventListener('focusout', (e) => {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-                isEditingInput = false;
-            }
-        });
-
-        // Atajos de teclado
-        document.addEventListener('keydown', (e) => {
-            if (document.getElementById('book-view').classList.contains('hidden')) return;
-            const tag = document.activeElement?.tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-            if (e.key === 'ArrowRight') nextPage();
-            if (e.key === 'ArrowLeft') prevPage();
-        });
-
-        // Arranque
         window.addEventListener('DOMContentLoaded', () => {
-            updateAuthorChip();
             updateLiveCounter();
             setInterval(updateLiveCounter, 1000);
+
+            ['page-title', 'page-date', 'page-location', 'page-caption', 'page-note'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('focus', () => { isEditingInput = true; });
+                el.addEventListener('blur', () => { isEditingInput = false; });
+            });
+
+            document.getElementById('page-note')?.addEventListener('input', () => window.scheduleSave());
+
             lucide.createIcons();
-            startRealtimeSync();
+
+            if (!auth) {
+                showAuthScreen('login');
+                return;
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (!user) {
+                    if (unsubscribeSnapshot) {
+                        unsubscribeSnapshot();
+                        unsubscribeSnapshot = null;
+                    }
+                    currentUser = null;
+                    pages = [];
+                    showAuthScreen('login');
+                    return;
+                }
+
+                currentUser = user;
+                showAppAfterAuth(user);
+                startRealtimeSync();
+            });
         });
     </script>
 </body>
