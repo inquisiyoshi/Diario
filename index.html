@@ -227,7 +227,7 @@
         <div class="flex items-center gap-2">
             <button onclick="addNewPage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-coverDark text-xs font-semibold text-paper shadow-sm transition">
                 <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>Nuevo mes</span>
+                <span>Nuevo recuerdo</span>
             </button>
             <button onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-paper/95 hover:bg-white border border-goldMuted/35 text-xs font-semibold text-ink shadow-sm transition" title="Descargar respaldo JSON">
                 <i data-lucide="download" class="w-4 h-4 text-burgundy"></i>
@@ -249,6 +249,13 @@
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
+        <div class="px-3 pt-3 pb-2 border-b border-goldMuted/20 bg-paperWarm/50 space-y-2">
+            <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-inkSoft absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="index-search" type="text" placeholder="Buscar por título, lugar o nota..." oninput="renderIndexList()" class="w-full bg-paper border border-goldMuted/35 rounded-full pl-8 pr-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-goldMuted/40">
+            </div>
+            <div id="index-filter-chips" class="flex flex-wrap gap-1"></div>
+        </div>
         <div id="index-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
         <div class="p-4 border-t border-goldMuted/30 bg-paperWarm">
             <button onclick="addNewPage(); toggleIndex(false);" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-burgundy hover:bg-coverDark text-paper text-sm font-semibold shadow transition">
@@ -258,6 +265,56 @@
         </div>
     </aside>
     <div id="index-backdrop" onclick="toggleIndex(false)" class="fixed inset-0 z-30 bg-ink/40 backdrop-blur-[1px] hidden no-print"></div>
+
+    <!-- Modal selector de tipo de recuerdo -->
+    <div id="new-page-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-sm p-4 no-print">
+        <div class="bg-paper rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-goldMuted/40">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-2xl font-bold text-burgundy">¿Qué vamos a guardar?</h3>
+                <button onclick="closeNewPageModal()" class="p-1.5 rounded-full hover:bg-roseDust/40 text-inkSoft transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-inkSoft mb-4">Elige una categoría para empezar la página (luego puedes cambiar la etiqueta libremente).</p>
+            <div class="grid grid-cols-1 gap-2">
+                <button type="button" onclick="createPageWithType('Mesaversario', 'Mes ' + (pages.length + 1), 'Enamorados')" class="flex items-center gap-3 p-3 rounded-xl bg-paperWarm hover:bg-roseDust/40 border border-goldMuted/30 text-left transition">
+                    <span class="w-9 h-9 rounded-full bg-burgundy/15 text-burgundy flex items-center justify-center"><i data-lucide="heart" class="w-4 h-4"></i></span>
+                    <div>
+                        <div class="text-sm font-bold text-ink">Mesaversario</div>
+                        <div class="text-[11px] text-inkSoft">Un mes más juntos</div>
+                    </div>
+                </button>
+                <button type="button" onclick="createPageWithType('Cita / Salida', 'Cita especial', 'Risas')" class="flex items-center gap-3 p-3 rounded-xl bg-paperWarm hover:bg-roseDust/40 border border-goldMuted/30 text-left transition">
+                    <span class="w-9 h-9 rounded-full bg-burgundy/15 text-burgundy flex items-center justify-center"><i data-lucide="coffee" class="w-4 h-4"></i></span>
+                    <div>
+                        <div class="text-sm font-bold text-ink">Cita / Salida</div>
+                        <div class="text-[11px] text-inkSoft">Cine, cena o paseo</div>
+                    </div>
+                </button>
+                <button type="button" onclick="createPageWithType('Viaje', 'Viaje juntos', 'Aventura')" class="flex items-center gap-3 p-3 rounded-xl bg-paperWarm hover:bg-roseDust/40 border border-goldMuted/30 text-left transition">
+                    <span class="w-9 h-9 rounded-full bg-burgundy/15 text-burgundy flex items-center justify-center"><i data-lucide="plane" class="w-4 h-4"></i></span>
+                    <div>
+                        <div class="text-sm font-bold text-ink">Viaje</div>
+                        <div class="text-[11px] text-inkSoft">Escapada o aventura</div>
+                    </div>
+                </button>
+                <button type="button" onclick="createPageWithType('Carta', 'Carta para ti', 'Acogedor')" class="flex items-center gap-3 p-3 rounded-xl bg-paperWarm hover:bg-roseDust/40 border border-goldMuted/30 text-left transition">
+                    <span class="w-9 h-9 rounded-full bg-burgundy/15 text-burgundy flex items-center justify-center"><i data-lucide="mail-heart" class="w-4 h-4"></i></span>
+                    <div>
+                        <div class="text-sm font-bold text-ink">Carta</div>
+                        <div class="text-[11px] text-inkSoft">Un mensaje desde el corazón</div>
+                    </div>
+                </button>
+                <button type="button" onclick="createPageWithType('Día especial', 'Día especial', 'Inolvidable')" class="flex items-center gap-3 p-3 rounded-xl bg-paperWarm hover:bg-roseDust/40 border border-goldMuted/30 text-left transition">
+                    <span class="w-9 h-9 rounded-full bg-burgundy/15 text-burgundy flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+                    <div>
+                        <div class="text-sm font-bold text-ink">Día especial</div>
+                        <div class="text-[11px] text-inkSoft">Cualquier recuerdo que no queremos olvidar</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- VISTA 1: PORTADA INTERACTIVA -->
     <main id="cover-view" class="w-full max-w-md sm:max-w-lg animate-page hidden no-print">
@@ -322,9 +379,7 @@
                 <div class="p-6 sm:p-8 flex flex-col justify-between bg-paperWarm/55 border-b md:border-b-0 md:border-r border-goldMuted/25">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span id="page-chapter-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-burgundy bg-roseDust/40 px-3 py-1 rounded-full">
-                                Mes 1
-                            </span>
+                            <input id="page-chapter-badge" type="text" placeholder="Ej. Cita, Viaje, Mes 8..." oninput="scheduleSave()" class="w-44 text-xs font-bold uppercase tracking-widest text-burgundy bg-roseDust/40 px-3 py-1 rounded-full focus:outline-none focus:ring-2 focus:ring-goldMuted/40" title="Haz clic para cambiar la etiqueta">
                             <div class="flex items-center gap-2">
                                 <span id="last-edited-badge" class="text-[11px] text-inkSoft italic"></span>
                                 <button onclick="requestDeleteCurrentPage()" class="p-1.5 rounded-full text-inkSoft hover:text-burgundy hover:bg-roseDust/40 transition no-print" title="Eliminar este mes">
@@ -334,23 +389,26 @@
                         </div>
 
                         <!-- Marco Polaroid -->
-                        <div class="bg-white p-3 pb-5 rounded-xl polaroid-shadow transform -rotate-1 hover:rotate-0 transition duration-300 mb-5">
+                        <div class="bg-white p-3 pb-4 rounded-xl polaroid-shadow transform -rotate-1 hover:rotate-0 transition duration-300 mb-5">
                             <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-paperWarm flex items-center justify-center group">
                                 <img id="page-photo" src="" alt="Foto del mes" class="w-full h-full object-cover hidden">
                                 <div id="photo-placeholder" class="flex flex-col items-center justify-center text-inkSoft/70 p-4 text-center">
                                     <i data-lucide="image-plus" class="w-10 h-10 mb-2 text-goldMuted"></i>
                                     <p class="font-hand text-xl">Sube nuestra foto favorita</p>
-                                    <p class="text-[11px]">Se comprime automáticamente para guardarla en la nube</p>
+                                    <p class="text-[11px]">Hasta 3 fotos por página (se comprimen automáticamente)</p>
                                 </div>
 
                                 <label for="photo-input" class="no-print cursor-pointer absolute inset-0 bg-ink/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2 text-white text-sm font-semibold">
                                     <i data-lucide="camera" class="w-5 h-5"></i>
-                                    <span>Cambiar foto</span>
+                                    <span id="photo-upload-label">Agregar foto</span>
                                 </label>
                                 <input id="photo-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
                             </div>
 
-                            <input id="page-caption" type="text" placeholder="Escribe un pie de foto bonito..." class="w-full text-center font-hand text-2xl text-ink bg-transparent mt-3 focus:outline-none focus:bg-paperWarm/70 rounded px-2 py-0.5" oninput="scheduleSave()">
+                            <!-- Mini galería de hasta 3 fotos -->
+                            <div id="photo-thumbs" class="mt-2.5 flex items-center justify-center gap-2 no-print"></div>
+
+                            <input id="page-caption" type="text" placeholder="Escribe un pie de foto bonito..." class="w-full text-center font-hand text-2xl text-ink bg-transparent mt-2 focus:outline-none focus:bg-paperWarm/70 rounded px-2 py-0.5" oninput="scheduleSave()">
                         </div>
 
                         <!-- Fecha y Lugar -->
@@ -370,11 +428,25 @@
                         </div>
 
                         <!-- Estado de ánimo -->
-                        <div>
+                        <div class="mb-4">
                             <span class="text-[11px] uppercase tracking-wider font-semibold text-inkSoft flex items-center gap-1 mb-1.5">
                                 <i data-lucide="heart" class="w-3.5 h-3.5 text-burgundy"></i> Estado de ánimo
                             </span>
                             <div id="mood-selector" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Canción del recuerdo (Spotify / YouTube) -->
+                        <div class="bg-paper/80 border border-goldMuted/30 rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] uppercase tracking-wider font-semibold text-inkSoft flex items-center gap-1">
+                                    <i data-lucide="music" class="w-3.5 h-3.5 text-burgundy"></i> Canción del recuerdo
+                                </span>
+                                <a id="page-song-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[11px] font-bold text-burgundy hover:underline items-center gap-1">
+                                    <span>Escuchar</span>
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                            <input id="page-song" type="url" placeholder="Pega un link de Spotify o YouTube..." oninput="scheduleSave(); updateSongLinkButton();" class="w-full bg-paperWarm/60 border border-goldMuted/25 rounded-lg px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-goldMuted/40">
                         </div>
                     </div>
                 </div>
@@ -388,8 +460,26 @@
 
                         <label class="flex flex-col flex-1">
                             <span class="sr-only">Nota del mes</span>
-                            <textarea id="page-note" rows="11" placeholder="Escribe aquí lo que más amaste de este mes juntos..." class="lined-paper w-full flex-1 bg-transparent font-hand text-2xl text-ink focus:outline-none resize-none p-1"></textarea>
+                            <textarea id="page-note" rows="9" placeholder="Escribe aquí lo que más amaste de este mes juntos..." class="lined-paper w-full flex-1 bg-transparent font-hand text-2xl text-ink focus:outline-none resize-none p-1"></textarea>
                         </label>
+
+                        <!-- Reacción y Posdatas en pareja -->
+                        <div class="mt-4 pt-3 border-t border-goldMuted/25">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] uppercase tracking-wider font-semibold text-inkSoft flex items-center gap-1">
+                                    <i data-lucide="message-circle-heart" class="w-3.5 h-3.5 text-burgundy"></i> Posdatas &amp; respuestas
+                                </span>
+                                <button type="button" onclick="toggleHeartReaction()" id="heart-reaction-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-roseDust/35 hover:bg-roseDust/60 text-burgundy transition">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                                    <span id="heart-count">0</span>
+                                </button>
+                            </div>
+                            <div id="comments-list" class="space-y-1.5 max-h-32 overflow-y-auto mb-2 pr-1"></div>
+                            <div class="flex items-center gap-2 no-print">
+                                <input id="new-comment-input" type="text" placeholder="Deja una posdata o respuesta..." onkeydown="if(event.key==='Enter'){event.preventDefault();addComment();}" class="flex-1 bg-paperWarm/70 border border-goldMuted/30 rounded-full px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-goldMuted/40">
+                                <button type="button" onclick="addComment()" class="px-3.5 py-1.5 rounded-full bg-burgundy hover:bg-coverDark text-paper text-xs font-semibold transition">Enviar</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="mt-4 pt-3 border-t border-goldMuted/25 flex items-center justify-between text-xs text-inkSoft">
@@ -563,6 +653,8 @@
         let currentAuthor = localStorage.getItem(AUTHOR_KEY) || '';
         let saveTimer = null;
         let isEditingInput = false;
+        let activePhotoIndex = 0;
+        let indexFilter = 'Todos';
 
         try {
             const app = initializeApp(firebaseConfig);
@@ -679,194 +771,39 @@
             document.getElementById('auth-view').classList.add('hidden');
             const sessionBar = document.getElementById('user-session-bar');
             sessionBar.classList.remove('hidden');
-            sessionBar.classList.add('flex');
+        function getPagePhotos(page) {
+            if (!page) return [];
+            if (Array.isArray(page.photos) && page.photos.length > 0) return page.photos.filter(Boolean);
+            if (page.photo) return [page.photo];
+            return [];
+        }
 
-            const displayName = user.displayName || user.email?.split('@')[0] || 'Usuario';
-            document.getElementById('user-display-name').textContent = displayName;
-
-            const avatar = document.getElementById('user-avatar');
-            const fallback = document.getElementById('user-avatar-fallback');
-            if (user.photoURL) {
-                avatar.src = user.photoURL;
-                avatar.classList.remove('hidden');
-                fallback.classList.add('hidden');
+        function updateSongLinkButton() {
+            const input = document.getElementById('page-song');
+            const link = document.getElementById('page-song-link');
+            if (!input || !link) return;
+            const url = input.value.trim();
+            if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+                link.href = url;
+                link.classList.remove('hidden');
+                link.classList.add('inline-flex');
             } else {
-                avatar.classList.add('hidden');
-                fallback.classList.remove('hidden');
-                fallback.textContent = displayName.charAt(0).toUpperCase();
-            }
-
-            const lowerName = displayName.toLowerCase();
-            if (lowerName.includes('fanny')) {
-                currentAuthor = 'Fanny';
-            } else if (lowerName.includes('raul') || lowerName.includes('raúl')) {
-                currentAuthor = 'Raúl';
-            } else {
-                currentAuthor = displayName;
-            }
-            localStorage.setItem(AUTHOR_KEY, currentAuthor);
-
-            if (document.getElementById('book-view').classList.contains('hidden')) {
-                document.getElementById('cover-view').classList.remove('hidden');
-            }
-            lucide.createIcons();
-        }
-
-        window.signInWithGoogle = async function() {
-            if (!auth || !googleProvider) {
-                showToast('No se pudo conectar con Google Auth.', 'error');
-                return;
-            }
-            const btn = document.getElementById('google-signin-btn');
-            const errMsg = document.getElementById('auth-error-msg');
-            errMsg.classList.add('hidden');
-            btn.disabled = true;
-            try {
-                await signInWithPopup(auth, googleProvider);
-            } catch (err) {
-                console.warn('Error en signInWithPopup:', err);
-                errMsg.textContent = err.code === 'auth/popup-closed-by-user'
-                    ? 'Se cerró la ventana de Google antes de iniciar sesión.'
-                    : 'No se pudo iniciar sesión con Google. Intenta de nuevo.';
-                errMsg.classList.remove('hidden');
-            } finally {
-                btn.disabled = false;
-            }
-        };
-
-        window.signOutUser = async function() {
-            if (unsubscribeSnapshot) {
-                unsubscribeSnapshot();
-                unsubscribeSnapshot = null;
-            }
-            pages = [];
-            currentUser = null;
-            if (auth) {
-                try {
-                    await signOut(auth);
-                } catch (err) {
-                    console.warn('Error al cerrar sesión:', err);
-                }
-            }
-            showAuthScreen('login');
-        };
-
-        async function seedInitialPagesToFirestore() {
-            for (const page of DEFAULT_PAGES) {
-                await setDoc(doc(db, 'recuerdos', page.id), page);
+                link.classList.add('hidden');
+                link.classList.remove('inline-flex');
             }
         }
 
-        function startRealtimeSync() {
-            if (!currentUser || !recuerdosRef) return;
-            if (unsubscribeSnapshot) unsubscribeSnapshot();
-
-            setSyncStatus('saving', 'Sincronizando...');
-            unsubscribeSnapshot = onSnapshot(recuerdosRef, async (snapshot) => {
-                if (snapshot.empty) {
-                    pages = JSON.parse(JSON.stringify(DEFAULT_PAGES));
-                    saveLocalFallback();
-                    renderCurrentPage();
-                    try {
-                        await seedInitialPagesToFirestore();
-                        setSyncStatus('live', 'Sincronizado en vivo');
-                    } catch (e) {
-                        if (e?.code === 'permission-denied') {
-                            showAuthScreen('denied', currentUser?.email || '');
-                            return;
-                        }
-                        setSyncStatus('offline', 'Sin conexión (local)');
-                    }
-                    return;
-                }
-
-                const loaded = [];
-                snapshot.forEach((docSnap) => {
-                    loaded.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                loaded.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-
-                pages = loaded;
-                if (currentIndex >= pages.length) currentIndex = Math.max(0, pages.length - 1);
-                saveLocalFallback();
-                setSyncStatus('live', 'Sincronizado en vivo');
-
-                if (!isEditingInput) {
-                    renderCurrentPage();
-                } else {
-                    updateLastEditedBadge(pages[currentIndex]);
-                }
-                renderIndexList();
-            }, (error) => {
-                console.warn('Error en onSnapshot Firestore:', error);
-                if (error?.code === 'permission-denied') {
-                    if (unsubscribeSnapshot) {
-                        unsubscribeSnapshot();
-                        unsubscribeSnapshot = null;
-                    }
-                    pages = [];
-                    showAuthScreen('denied', currentUser?.email || '');
-                    return;
-                }
-                if (pages.length === 0) pages = loadLocalFallback();
-                setSyncStatus('offline', 'Sin conexión (local)');
-                renderCurrentPage();
-                renderIndexList();
-                showToast('No se pudo conectar con la nube. Usando copia local.', 'error');
-            });
-        }
-
-        function updateLastEditedBadge(page) {
-            const badge = document.getElementById('last-edited-badge');
-            const sig = document.getElementById('author-signature');
-            if (!page) return;
-            if (page.updatedAt) {
-                const dateObj = new Date(page.updatedAt);
-                const timeStr = isNaN(dateObj.getTime()) ? '' : dateObj.toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-                badge.textContent = timeStr ? `Editado ${timeStr}` : '';
-            } else {
-                badge.textContent = '';
-            }
-            sig.textContent = page.updatedBy ? `Última firma: ${page.updatedBy}` : '';
-        }
-
-        function renderMoodButtons(selectedMood) {
-            const container = document.getElementById('mood-selector');
-            container.innerHTML = '';
-            MOODS.forEach((mood) => {
-                const active = mood === selectedMood;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = mood;
-                btn.className = active
-                    ? 'px-3 py-1 rounded-full text-xs font-semibold bg-burgundy text-paper shadow-sm transition'
-                    : 'px-3 py-1 rounded-full text-xs font-semibold bg-paper border border-goldMuted/35 text-inkSoft hover:border-burgundy/50 transition';
-                btn.onclick = () => {
-                    if (!pages[currentIndex]) return;
-                    pages[currentIndex].mood = mood;
-                    renderMoodButtons(mood);
-                    scheduleSave();
-                };
-                container.appendChild(btn);
-            });
-        }
-
-        function renderCurrentPage() {
-            if (!pages || pages.length === 0) return;
-            const page = pages[currentIndex];
-            if (!page) return;
-
-            document.getElementById('page-chapter-badge').textContent = page.label || `Mes ${currentIndex + 1}`;
-            document.getElementById('page-title').value = page.title || '';
-            document.getElementById('page-date').value = page.date || '';
-            document.getElementById('page-location').value = page.location || '';
-            document.getElementById('page-caption').value = page.caption || '';
-            document.getElementById('page-note').value = page.note || '';
+        function renderPhotoGallery(page) {
+            const photos = getPagePhotos(page);
+            if (activePhotoIndex >= photos.length) activePhotoIndex = Math.max(0, photos.length - 1);
 
             const img = document.getElementById('page-photo');
             const placeholder = document.getElementById('photo-placeholder');
-            if (page.photo) {
-                img.src = page.photo;
+            const thumbs = document.getElementById('photo-thumbs');
+            const uploadLabel = document.getElementById('photo-upload-label');
+
+            if (photos.length > 0) {
+                img.src = photos[activePhotoIndex];
                 img.classList.remove('hidden');
                 placeholder.classList.add('hidden');
             } else {
@@ -875,11 +812,129 @@
                 placeholder.classList.remove('hidden');
             }
 
+            if (uploadLabel) {
+                uploadLabel.textContent = photos.length >= 3 ? 'Límite de 3 fotos' : `Agregar foto (${photos.length}/3)`;
+            }
+
+            if (!thumbs) return;
+            thumbs.innerHTML = '';
+            photos.forEach((src, idx) => {
+                const wrap = document.createElement('div');
+                wrap.className = `relative w-12 h-12 rounded-lg overflow-hidden border-2 cursor-pointer transition ${idx === activePhotoIndex ? 'border-burgundy scale-105' : 'border-goldMuted/30 opacity-75 hover:opacity-100'}`;
+                wrap.innerHTML = `<img src="${src}" class="w-full h-full object-cover" alt="Miniatura ${idx + 1}">`;
+                wrap.onclick = () => {
+                    activePhotoIndex = idx;
+                    renderPhotoGallery(page);
+                };
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.title = 'Quitar esta foto';
+                delBtn.className = 'absolute top-0 right-0 bg-ink/75 text-white w-4 h-4 text-[10px] leading-none flex items-center justify-center rounded-bl hover:bg-red-700';
+                delBtn.textContent = '×';
+                delBtn.onclick = async (e) => {
+                    e.stopPropagation();
+                    const updated = getPagePhotos(page).filter((_, i) => i !== idx);
+                    page.photos = updated;
+                    page.photo = updated[0] || '';
+                    activePhotoIndex = Math.max(0, activePhotoIndex - 1);
+                    renderPhotoGallery(page);
+                    await persistPage(page);
+                };
+                wrap.appendChild(delBtn);
+                thumbs.appendChild(wrap);
+            });
+
+            if (photos.length < 3) {
+                const addBtn = document.createElement('label');
+                addBtn.setAttribute('for', 'photo-input');
+                addBtn.title = 'Agregar otra foto';
+                addBtn.className = 'w-12 h-12 rounded-lg border-2 border-dashed border-goldMuted/50 hover:border-burgundy text-burgundy/75 hover:text-burgundy flex items-center justify-center cursor-pointer transition text-lg font-bold';
+                addBtn.textContent = '+';
+                thumbs.appendChild(addBtn);
+            }
+        }
+
+        function renderComments(page) {
+            const list = document.getElementById('comments-list');
+            const heartCount = document.getElementById('heart-count');
+            const heartBtn = document.getElementById('heart-reaction-btn');
+            if (!list || !heartCount || !heartBtn) return;
+
+            const hearts = Array.isArray(page.hearts) ? page.hearts : [];
+            const myId = currentAuthor || currentUser?.email || 'Yo';
+            const liked = hearts.includes(myId);
+            heartCount.textContent = String(hearts.length);
+            heartBtn.className = liked
+                ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-burgundy text-paper transition'
+                : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-roseDust/35 hover:bg-roseDust/60 text-burgundy transition';
+
+            const comments = Array.isArray(page.comments) ? page.comments : [];
+            list.innerHTML = '';
+            if (comments.length === 0) {
+                list.innerHTML = '<p class="text-[11px] italic text-inkSoft/70">Aún no hay posdatas en esta página.</p>';
+                return;
+            }
+            comments.forEach((c) => {
+                const item = document.createElement('div');
+                item.className = 'bg-paperWarm/70 rounded-xl px-3 py-1.5 text-xs';
+                item.innerHTML = `<span class="font-bold text-burgundy">${c.author || 'Pareja'}:</span> <span class="text-ink">${c.text || ''}</span>`;
+                list.appendChild(item);
+            });
+        }
+
+        window.toggleHeartReaction = async function() {
+            const page = pages[currentIndex];
+            if (!page) return;
+            const myId = currentAuthor || currentUser?.email || 'Yo';
+            const hearts = Array.isArray(page.hearts) ? [...page.hearts] : [];
+            const idx = hearts.indexOf(myId);
+            if (idx >= 0) hearts.splice(idx, 1);
+            else hearts.push(myId);
+            page.hearts = hearts;
+            renderComments(page);
+            await persistPage(page);
+        };
+
+        window.addComment = async function() {
+            const input = document.getElementById('new-comment-input');
+            const text = input?.value.trim();
+            const page = pages[currentIndex];
+            if (!text || !page) return;
+            if (!Array.isArray(page.comments)) page.comments = [];
+            page.comments.push({
+                author: currentAuthor || 'Raúl & Fanny',
+                text,
+                createdAt: new Date().toISOString()
+            });
+            input.value = '';
+            renderComments(page);
+            await persistPage(page);
+            showToast('Posdata agregada.', 'success');
+        };
+
+        function renderCurrentPage() {
+            if (!pages || pages.length === 0) return;
+            const page = pages[currentIndex];
+            if (!page) return;
+
+            document.getElementById('page-chapter-badge').value = page.label || `Recuerdo ${currentIndex + 1}`;
+            document.getElementById('page-title').value = page.title || '';
+            document.getElementById('page-date').value = page.date || '';
+            document.getElementById('page-location').value = page.location || '';
+            document.getElementById('page-caption').value = page.caption || '';
+            document.getElementById('page-note').value = page.note || '';
+            const songInput = document.getElementById('page-song');
+            if (songInput) songInput.value = page.songUrl || '';
+            updateSongLinkButton();
+
+            renderPhotoGallery(page);
+            renderComments(page);
             renderMoodButtons(page.mood || 'Enamorados');
             updateLastEditedBadge(page);
 
             document.getElementById('page-number-label').textContent = `Página ${currentIndex + 1} de ${pages.length}`;
-            document.getElementById('nav-indicator').textContent = `${page.label || 'Mes'} • ${currentIndex + 1} / ${pages.length}`;
+            document.getElementById('nav-indicator').textContent = `${page.label || 'Recuerdo'} • ${currentIndex + 1} / ${pages.length}`;
             document.getElementById('prev-btn').disabled = currentIndex === 0;
             document.getElementById('next-btn').disabled = currentIndex >= pages.length - 1;
 
@@ -889,11 +944,46 @@
         function renderIndexList() {
             const list = document.getElementById('index-list');
             const count = document.getElementById('index-count');
+            const chips = document.getElementById('index-filter-chips');
+            const search = (document.getElementById('index-search')?.value || '').trim().toLowerCase();
             if (!list || !count) return;
-            count.textContent = `${pages.length} ${pages.length === 1 ? 'capítulo' : 'capítulos'}`;
+
+            if (chips) {
+                const cats = ['Todos', 'Mesaversario', 'Cita / Salida', 'Viaje', 'Carta', 'Día especial'];
+                chips.innerHTML = '';
+                cats.forEach((cat) => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    const active = indexFilter === cat;
+                    chip.textContent = cat;
+                    chip.className = active
+                        ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-burgundy text-paper transition'
+                        : 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-paper border border-goldMuted/30 text-inkSoft hover:border-burgundy/40 transition';
+                    chip.onclick = () => {
+                        indexFilter = cat;
+                        renderIndexList();
+                    };
+                    chips.appendChild(chip);
+                });
+            }
+
+            const filtered = pages.map((p, idx) => ({ p, idx })).filter(({ p }) => {
+                const category = p.category || ((p.label || '').toLowerCase().startsWith('mes') ? 'Mesaversario' : 'Día especial');
+                const matchCat = indexFilter === 'Todos' || category === indexFilter;
+                const haystack = `${p.label || ''} ${p.title || ''} ${p.location || ''} ${p.date || ''} ${p.note || ''}`.toLowerCase();
+                const matchSearch = !search || haystack.includes(search);
+                return matchCat && matchSearch;
+            });
+
+            count.textContent = `${filtered.length} de ${pages.length} ${pages.length === 1 ? 'recuerdo' : 'recuerdos'}`;
             list.innerHTML = '';
 
-            pages.forEach((p, idx) => {
+            if (filtered.length === 0) {
+                list.innerHTML = '<p class="text-xs text-inkSoft text-center py-6 italic">No se encontraron recuerdos con ese filtro.</p>';
+                return;
+            }
+
+            filtered.forEach(({ p, idx }) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 const isActive = idx === currentIndex;
@@ -902,13 +992,14 @@
                     : 'w-full text-left p-3 rounded-xl bg-paperWarm/70 hover:bg-roseDust/35 text-ink transition';
                 btn.innerHTML = `
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-goldMuted' : 'text-burgundy'}">${p.label || `Mes ${idx + 1}`}</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-goldMuted' : 'text-burgundy'}">${p.label || `Recuerdo ${idx + 1}`}</span>
                         <span class="text-[11px] opacity-80">${p.date || ''}</span>
                     </div>
                     <div class="font-serif text-lg font-bold truncate">${p.title || 'Sin título'}</div>
                 `;
                 btn.onclick = () => {
                     currentIndex = idx;
+                    activePhotoIndex = 0;
                     renderCurrentPage();
                     toggleIndex(false);
                 };
@@ -919,11 +1010,13 @@
         function collectCurrentPageFields() {
             const page = pages[currentIndex];
             if (!page) return null;
+            page.label = document.getElementById('page-chapter-badge').value.trim() || `Recuerdo ${currentIndex + 1}`;
             page.title = document.getElementById('page-title').value;
             page.date = document.getElementById('page-date').value;
             page.location = document.getElementById('page-location').value;
             page.caption = document.getElementById('page-caption').value;
             page.note = document.getElementById('page-note').value;
+            page.songUrl = document.getElementById('page-song')?.value.trim() || '';
             page.updatedBy = currentAuthor || currentUser?.displayName || 'Raúl & Fanny';
             page.updatedAt = new Date().toISOString();
             return page;
@@ -979,13 +1072,22 @@
         window.handlePhotoUpload = async function(event) {
             const file = event.target.files?.[0];
             if (!file || !pages[currentIndex]) return;
+            const currentPhotos = getPagePhotos(pages[currentIndex]);
+            if (currentPhotos.length >= 3) {
+                showToast('Puedes subir hasta 3 fotos por página.', 'info');
+                event.target.value = '';
+                return;
+            }
             try {
                 setSyncStatus('saving', 'Procesando foto...');
                 const compressed = await compressImage(file, 800, 0.72);
-                pages[currentIndex].photo = compressed;
+                const updatedPhotos = [...currentPhotos, compressed];
+                pages[currentIndex].photos = updatedPhotos;
+                pages[currentIndex].photo = updatedPhotos[0];
                 pages[currentIndex].updatedBy = currentAuthor || 'Raúl & Fanny';
                 pages[currentIndex].updatedAt = new Date().toISOString();
-                renderCurrentPage();
+                activePhotoIndex = updatedPhotos.length - 1;
+                renderPhotoGallery(pages[currentIndex]);
                 await persistPage(pages[currentIndex]);
                 showToast('Foto guardada y sincronizada.', 'success');
             } catch (err) {
@@ -1032,8 +1134,59 @@
         window.prevPage = function() {
             if (currentIndex > 0) {
                 currentIndex -= 1;
+                activePhotoIndex = 0;
                 renderCurrentPage();
             }
+        };
+
+        window.nextPage = function() {
+            if (currentIndex < pages.length - 1) {
+                currentIndex += 1;
+                activePhotoIndex = 0;
+                renderCurrentPage();
+            }
+        };
+
+        window.addNewPage = function() {
+            const modal = document.getElementById('new-page-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeNewPageModal = function() {
+            const modal = document.getElementById('new-page-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.createPageWithType = async function(category, defaultLabel, defaultMood) {
+            closeNewPageModal();
+            const newPage = {
+                id: `recuerdo-${Date.now()}`,
+                order: pages.length > 0 ? Math.max(...pages.map(p => p.order ?? 0)) + 1 : 1,
+                category,
+                label: defaultLabel,
+                title: 'Un nuevo momento juntos',
+                date: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }),
+                location: '',
+                mood: defaultMood || 'Enamorados',
+                caption: 'Un nuevo recuerdo juntos',
+                photo: '',
+                photos: [],
+                songUrl: '',
+                hearts: [],
+                comments: [],
+                note: '',
+                updatedBy: currentAuthor || 'Raúl & Fanny',
+                updatedAt: new Date().toISOString()
+            };
+            pages.push(newPage);
+            currentIndex = pages.length - 1;
+            activePhotoIndex = 0;
+            openBook();
+            await persistPage(newPage);
+            showToast(`Nuevo recuerdo (${category}) creado.`, 'success');
         };
 
         window.nextPage = function() {
@@ -1046,10 +1199,10 @@
         window.addNewPage = async function() {
             const nextNum = pages.length + 1;
             const newPage = {
-                id: `mes-${Date.now()}`,
+                id: `recuerdo-${Date.now()}`,
                 order: pages.length > 0 ? Math.max(...pages.map(p => p.order ?? 0)) + 1 : 1,
-                label: `Mes ${nextNum}`,
-                title: `Nuestro mes ${nextNum}`,
+                label: 'Recuerdo especial',
+                title: 'Un nuevo momento juntos',
                 date: new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }),
                 location: '',
                 mood: 'Enamorados',
@@ -1059,6 +1212,12 @@
                 updatedBy: currentAuthor || 'Raúl & Fanny',
                 updatedAt: new Date().toISOString()
             };
+            pages.push(newPage);
+            currentIndex = pages.length - 1;
+            openBook();
+            await persistPage(newPage);
+            showToast('Nuevo recuerdo creado.', 'success');
+        };
             pages.push(newPage);
             currentIndex = pages.length - 1;
             openBook();
@@ -1125,7 +1284,7 @@
             updateLiveCounter();
             setInterval(updateLiveCounter, 1000);
 
-            ['page-title', 'page-date', 'page-location', 'page-caption', 'page-note'].forEach((id) => {
+            ['page-chapter-badge', 'page-title', 'page-date', 'page-location', 'page-caption', 'page-note', 'page-song'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.addEventListener('focus', () => { isEditingInput = true; });
